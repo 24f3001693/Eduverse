@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduVerse — Learn Without Limits</title>
+<meta name="description" content="EduVerse: The next-generation educational platform with live classes, expert courses, and structured learning batches."/>
+<meta property="og:title" content="EduVerse — Learn Without Limits"/>
+<meta property="og:description" content="Live classes, structured batches, and expert-led courses on EduVerse."/>
+<meta property="og:url" content="https://www.onspace.ai"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="EduVerse"/>
+<meta property="og:image" content="https://via.placeholder.com/1200x630/0A1628/4F46E5?text=EduVerse"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="EduVerse — Learn Without Limits"/>
+<meta name="twitter:description" content="Live classes, structured batches, and expert-led courses on EduVerse."/>
+<meta name="twitter:image" content="https://via.placeholder.com/1200x630/0A1628/4F46E5?text=EduVerse"/>
+<meta name="twitter:url" content="https://www.onspace.ai"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        navy: '#0A1628', 'navy-light': '#0F2044', 'navy-mid': '#1a2f5e',
+        indigo: { DEFAULT: '#4F46E5', light: '#6366F1', dark: '#3730A3' },
+        gold: { DEFAULT: '#F59E0B', light: '#FCD34D', dark: '#D97706' },
+        charcoal: '#111827', 'charcoal-light': '#1F2937',
+      },
+      fontFamily: { sans: ['Inter','sans-serif'], serif: ['Merriweather','serif'] },
+    }
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#0A1628;color:#fff;overflow-x:hidden}
+.page{display:none}.page.active{display:block}
+.admin-page{display:none}.admin-page.active{display:block}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:#0F2044}
+::-webkit-scrollbar-thumb{background:#4F46E5;border-radius:3px}
+.gradient-text{background:linear-gradient(135deg,#4F46E5,#F59E0B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.glass{background:rgba(255,255,255,0.05);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1)}
+.gold-border{border:2px solid #F59E0B;box-shadow:0 0 20px rgba(245,158,11,0.3)}
+.indigo-glow{box-shadow:0 0 30px rgba(79,70,229,0.4)}
+.nav-link{transition:all 0.2s;cursor:pointer;padding:6px 12px;border-radius:8px}
+.nav-link:hover{background:rgba(79,70,229,0.15);color:#818CF8}
+.btn-primary{background:linear-gradient(135deg,#4F46E5,#6366F1);color:#fff;border:none;cursor:pointer;transition:all 0.2s;font-weight:600}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 25px rgba(79,70,229,0.4)}
+.btn-gold{background:linear-gradient(135deg,#F59E0B,#FCD34D);color:#0A1628;border:none;cursor:pointer;transition:all 0.2s;font-weight:700}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 8px 25px rgba(245,158,11,0.4)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.4);cursor:pointer;transition:all 0.2s}
+.btn-ghost:hover{border-color:#4F46E5;color:#818CF8}
+.card{background:#0F2044;border:1px solid rgba(79,70,229,0.2);border-radius:16px;transition:all 0.3s}
+.card:hover{border-color:rgba(79,70,229,0.5);transform:translateY(-3px);box-shadow:0 12px 40px rgba(79,70,229,0.2)}
+.badge-alpha{background:linear-gradient(135deg,#F59E0B,#D97706);color:#000;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px}
+.badge-beta{background:linear-gradient(135deg,#4F46E5,#6366F1);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px}
+.badge-pro{background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px}
+.badge-free{background:rgba(34,197,94,0.2);color:#22C55E;border:1px solid #22C55E;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px}
+.star{color:#F59E0B}
+.progress-ring{transition:stroke-dashoffset 0.5s ease}
+.admin-sidebar{background:#111827;border-right:1px solid #1F2937;min-height:100vh;width:260px;position:fixed;top:0;left:0;z-index:50;overflow-y:auto}
+.admin-sidebar .nav-item{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:8px;cursor:pointer;transition:all 0.2s;color:#9CA3AF;font-size:14px}
+.admin-sidebar .nav-item:hover,.admin-sidebar .nav-item.active{background:rgba(79,70,229,0.15);color:#818CF8}
+.admin-sidebar .nav-item.active{border-left:3px solid #4F46E5}
+.admin-content{margin-left:260px;min-height:100vh;background:#0D1117}
+.live-dot{width:8px;height:8px;background:#EF4444;border-radius:50%;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(1.2)}}
+.tab-btn{padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:500;transition:all 0.2s;border:none;background:transparent;color:#94A3B8}
+.tab-btn.active{background:#4F46E5;color:#fff}
+.accordion-header{cursor:pointer;transition:all 0.2s}
+.accordion-body{display:none;overflow:hidden}
+.accordion-body.open{display:block}
+.mobile-menu{display:none}
+@media(max-width:768px){
+  .admin-sidebar{transform:translateX(-100%);transition:transform 0.3s}.admin-sidebar.open{transform:translateX(0)}
+  .admin-content{margin-left:0}
+  .hide-mobile{display:none!important}
+}
+.chart-bar{transition:height 0.5s ease}
+.tooltip{position:absolute;background:#1F2937;color:#fff;padding:6px 10px;border-radius:6px;font-size:12px;pointer-events:none;z-index:100;display:none}
+.rating-bar-fill{transition:width 0.8s ease}
+input,select,textarea{outline:none;transition:border-color 0.2s}
+input:focus,select:focus,textarea:focus{border-color:#4F46E5!important}
+.certificate-border{border:12px solid #F59E0B;box-shadow:0 0 0 4px #0A1628,0 0 0 8px #F59E0B,inset 0 0 60px rgba(245,158,11,0.05)}
+.switcher{position:fixed;top:16px;right:16px;z-index:999;display:flex;gap:8px;background:rgba(10,22,40,0.95);border:1px solid rgba(79,70,229,0.3);border-radius:12px;padding:8px}
+.student-sidebar{width:260px;min-height:100vh;background:#0F2044;border-right:1px solid rgba(79,70,229,0.2)}
+.student-sidebar .s-nav{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:8px;cursor:pointer;transition:all 0.2s;color:#94A3B8;font-size:14px}
+.student-sidebar .s-nav:hover,.student-sidebar .s-nav.active{background:rgba(79,70,229,0.15);color:#818CF8}
+.student-sidebar .s-nav.active{border-left:3px solid #4F46E5}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     VIEW SWITCHER (always visible)
+════════════════════════════════════════════════════════════ -->
+<div class="switcher">
+  <button onclick="showPanel('student')" id="sw-student" class="btn-primary px-3 py-1.5 rounded-lg text-xs">🎓 Student</button>
+  <button onclick="showPanel('admin')" id="sw-admin" class="px-3 py-1.5 rounded-lg text-xs bg-charcoal text-gray-300 border border-gray-700 hover:bg-indigo hover:text-white transition-all">🛡️ Admin</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     STUDENT PANEL
+════════════════════════════════════════════════════════════ -->
+<div id="student-panel">
+
+<!-- STICKY NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-40 glass border-b border-white/10" style="background:rgba(10,22,40,0.95)">
+  <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
+    <div class="flex items-center gap-8">
+      <div onclick="navigate('home')" class="cursor-pointer flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-indigo flex items-center justify-center"><span class="text-white font-bold text-sm">E</span></div>
+        <span class="font-serif font-bold text-xl text-white">Edu<span class="text-indigo-light">Verse</span></span>
+      </div>
+      <div class="hidden md:flex items-center gap-1">
+        <span onclick="navigate('catalogue')" class="nav-link text-gray-300 text-sm">Courses</span>
+        <span onclick="navigate('live-viewer')" class="nav-link text-gray-300 text-sm">Live Classes</span>
+        <span onclick="navigate('batch-detail')" class="nav-link text-gray-300 text-sm">Batches</span>
+        <span onclick="navigate('home')" class="nav-link text-gray-300 text-sm">Pricing</span>
+        <span onclick="navigate('home')" class="nav-link text-gray-300 text-sm">Blog</span>
+      </div>
+    </div>
+    <div class="hidden md:flex items-center gap-3">
+      <div class="relative">
+        <input type="text" placeholder="Search courses, topics..." class="bg-navy-light border border-white/10 rounded-full px-4 py-1.5 text-sm text-gray-300 w-56 pl-9" style="color:#fff"/>
+        <i class="fa fa-search absolute left-3 top-2.5 text-gray-500 text-sm"></i>
+      </div>
+      <button onclick="navigate('auth')" class="btn-ghost px-4 py-1.5 rounded-full text-sm">Sign In</button>
+      <button onclick="navigate('dashboard')" class="btn-primary px-5 py-1.5 rounded-full text-sm">Get Started</button>
+    </div>
+    <button class="md:hidden text-white text-xl" onclick="document.getElementById('mobile-nav').classList.toggle('hidden')"><i class="fa fa-bars"></i></button>
+  </div>
+  <div id="mobile-nav" class="hidden md:hidden bg-navy border-t border-white/10 px-4 py-3 flex flex-col gap-2">
+    <span onclick="navigate('catalogue')" class="nav-link text-gray-300 text-sm block">Courses</span>
+    <span onclick="navigate('live-viewer')" class="nav-link text-gray-300 text-sm block">Live Classes</span>
+    <span onclick="navigate('batch-detail')" class="nav-link text-gray-300 text-sm block">Batches</span>
+    <div class="flex gap-2 mt-2">
+      <button onclick="navigate('auth')" class="btn-ghost px-4 py-1.5 rounded-full text-sm flex-1">Sign In</button>
+      <button onclick="navigate('dashboard')" class="btn-primary px-4 py-1.5 rounded-full text-sm flex-1">Get Started</button>
+    </div>
+  </div>
+</nav>
+<div style="height:64px"></div>
+
+<!-- ── PAGE: HOME ─────────────────────────── -->
+<div id="page-home" class="page active">
+  <!-- Hero -->
+  <section class="relative overflow-hidden py-20 md:py-32" style="background:linear-gradient(135deg,#0A1628 0%,#0F2044 50%,#1a2f5e 100%)">
+    <div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(circle at 20% 50%,#4F46E5 0%,transparent 50%),radial-gradient(circle at 80% 20%,#F59E0B 0%,transparent 40%)"></div>
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center relative z-10">
+      <div>
+        <div class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full text-sm text-indigo-light mb-6 border border-indigo/30">
+          <div class="live-dot"></div><span>24 Live Sessions happening now</span>
+        </div>
+        <h1 class="font-serif text-4xl md:text-6xl font-black leading-tight mb-6">
+          Learn From The<br/><span class="gradient-text">World's Best</span><br/>Educators
+        </h1>
+        <p class="text-gray-400 text-lg mb-8 leading-relaxed">Join 150,000+ students in structured Alpha, Beta & Pro batches. Live classes, expert mentorship, and career-ready skills.</p>
+        <div class="flex gap-4 flex-wrap">
+          <button onclick="navigate('catalogue')" class="btn-primary px-8 py-3 rounded-xl text-base">Explore Courses <i class="fa fa-arrow-right ml-2"></i></button>
+          <button onclick="navigate('live-viewer')" class="btn-ghost px-8 py-3 rounded-xl text-base"><i class="fa fa-play mr-2"></i> Watch Live</button>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="rounded-2xl overflow-hidden indigo-glow" style="background:linear-gradient(135deg,#1a2f5e,#0F2044);height:360px;display:flex;align-items:center;justify-content:center">
+          <div class="text-center p-8">
+            <div class="w-20 h-20 bg-indigo/30 rounded-full mx-auto mb-4 flex items-center justify-center"><i class="fa fa-graduation-cap text-4xl text-indigo-light"></i></div>
+            <p class="text-gray-400">Hero Illustration</p>
+          </div>
+        </div>
+        <!-- Floating countdown card -->
+        <div class="absolute -bottom-6 -left-4 glass rounded-xl p-4 border border-indigo/30 w-56">
+          <div class="flex items-center gap-2 mb-2"><div class="live-dot"></div><span class="text-xs text-red-400 font-semibold">LIVE IN</span></div>
+          <div class="flex gap-2 text-center">
+            <div class="flex-1"><div class="text-2xl font-bold text-white">02</div><div class="text-xs text-gray-500">HRS</div></div>
+            <div class="text-gray-500 text-xl font-bold">:</div>
+            <div class="flex-1"><div class="text-2xl font-bold text-white">14</div><div class="text-xs text-gray-500">MIN</div></div>
+            <div class="text-gray-500 text-xl font-bold">:</div>
+            <div class="flex-1"><div class="text-2xl font-bold text-gold">38</div><div class="text-xs text-gray-500">SEC</div></div>
+          </div>
+          <p class="text-xs text-gray-400 mt-2 truncate">Advanced React — Alpha Batch</p>
+        </div>
+      </div>
+    </div>
+    <!-- Stats strip -->
+    <div class="max-w-7xl mx-auto px-4 mt-20">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="glass rounded-xl p-5 text-center border border-white/10">
+          <div class="text-3xl font-black text-indigo-light mb-1">150K+</div>
+          <div class="text-gray-400 text-sm">Students Enrolled</div>
+        </div>
+        <div class="glass rounded-xl p-5 text-center border border-white/10">
+          <div class="text-3xl font-black text-gold mb-1">480+</div>
+          <div class="text-gray-400 text-sm">Expert Courses</div>
+        </div>
+        <div class="glass rounded-xl p-5 text-center border border-white/10">
+          <div class="text-3xl font-black text-green-400 mb-1">2.4K</div>
+          <div class="text-gray-400 text-sm">Live Sessions</div>
+        </div>
+        <div class="glass rounded-xl p-5 text-center border border-white/10">
+          <div class="text-3xl font-black text-white mb-1">4.9★</div>
+          <div class="text-gray-400 text-sm">Avg Rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category pills -->
+  <section class="max-w-7xl mx-auto px-4 py-12">
+    <h2 class="font-serif text-2xl font-bold mb-6">Browse by Category</h2>
+    <div class="flex gap-3 flex-wrap">
+      <button class="px-5 py-2 rounded-full bg-indigo text-white text-sm font-medium">All</button>
+      <button class="px-5 py-2 rounded-full glass border border-white/10 text-gray-300 text-sm hover:border-indigo/50 transition-all">Web Dev</button>
+      <button class="px-5 py-2 rounded-full glass border border-white/10 text-gray-300 text-sm hover:border-indigo/50 transition-all">Data Science</button>
+      <button class="px-5 py-2 rounded-full glass border border-white/10 text-gray-300 text-sm hover:border-indigo/50 transition-all">UI/UX Design</button>
+      <button class="px-5 py-2 rounded-full glass border border-white/10 text-gray-300 text-sm hover:border-indigo/50 transition-all">DevOps</button>
+      <button class="px-5 py-2 rounded-full glass border border-white/10 text-gray-300 text-sm hover:border-indigo/50 transition-all">Mobile Dev</button>
+      <button class="px-5 py-2 rounded-full glass border border-white/10 text-gray-300 text-sm hover:border-indigo/50 transition-all">AI & ML</button>
+      <button class="px-5 py-2 rounded-full glass border border-white/10 text-gray-300 text-sm hover:border-indigo/50 transition-all">Blockchain</button>
+    </div>
+  </section>
+
+  <!-- Featured Courses -->
+  <section class="max-w-7xl mx-auto px-4 pb-16">
+    <div class="flex items-center justify-between mb-8">
+      <h2 class="font-serif text-2xl font-bold">Featured Courses</h2>
+      <button onclick="navigate('catalogue')" class="text-indigo-light text-sm hover:underline">View All <i class="fa fa-arrow-right ml-1"></i></button>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="home-courses"></div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="bg-navy-light py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="font-serif text-2xl font-bold text-center mb-12">What Our Students Say</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card p-6">
+          <div class="flex gap-1 mb-3"><i class="fa fa-star star text-sm" aria-hidden="true"></i><i class="fa fa-star star text-sm"></i><i class="fa fa-star star text-sm"></i><i class="fa fa-star star text-sm"></i><i class="fa fa-star star text-sm"></i></div>
+          <p class="text-gray-300 text-sm leading-relaxed mb-4">"The Alpha Batch was a game-changer. Live sessions with real-time Q&A made complex topics crystal clear. Landed my dream job within 3 months!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-indigo/30 flex items-center justify-center text-indigo-light font-bold">P</div>
+            <div><div class="font-medium text-sm">Priya Sharma</div><div class="text-gray-500 text-xs">Full Stack Developer @ Razorpay</div></div>
+          </div>
+        </div>
+        <div class="card p-6 border-indigo/40">
+          <div class="flex gap-1 mb-3"><i class="fa fa-star star text-sm"></i><i class="fa fa-star star text-sm"></i><i class="fa fa-star star text-sm"></i><i class="fa fa-star star text-sm"></i><i class="fa fa-star star text-sm"></i></div>
+          <p class="text-gray-300 text-sm leading-relaxed mb-4">"Best investment I made. The structured curriculum, live doubt sessions, and peer community helped me transition into Data Science from a non-tech background."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold font-bold">R</div>
+            <div><div class="font-medium text-sm">Rohit Kumar</div><div class="text-gray-500 text-xs">Data Analyst @ Flipkart</div></div>
+          </div>
+        </div>
+        <div class="card p-6">
+          <div class="flex gap-1 mb-3"><i class="fa fa-star star text-sm"></i><i class="fa fa-star star text-sm"></i><i class="fa fa-star star text-sm"></i><i class="fa fa-star star text-sm"></i><i class="fa fa-star-half-alt star text-sm"></i></div>
+          <p class="text-gray-300 text-sm leading-relaxed mb-4">"The certificate from EduVerse is recognized by top companies. The Pro Batch content is industry-grade and the instructors are phenomenal practitioners."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-purple-600/30 flex items-center justify-center text-purple-400 font-bold">A</div>
+            <div><div class="font-medium text-sm">Ananya Iyer</div><div class="text-gray-500 text-xs">UI/UX Designer @ Swiggy</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners -->
+  <section class="py-12 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p class="text-gray-500 text-sm mb-8">Trusted by students placed at</p>
+      <div class="flex justify-center gap-8 flex-wrap items-center opacity-40">
+        <span class="text-white font-bold text-lg">Google</span>
+        <span class="text-white font-bold text-lg">Amazon</span>
+        <span class="text-white font-bold text-lg">Microsoft</span>
+        <span class="text-white font-bold text-lg">Razorpay</span>
+        <span class="text-white font-bold text-lg">Flipkart</span>
+        <span class="text-white font-bold text-lg">Swiggy</span>
+        <span class="text-white font-bold text-lg">Zomato</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="bg-indigo/10 border-y border-indigo/20 py-16">
+    <div class="max-w-2xl mx-auto px-4 text-center">
+      <h2 class="font-serif text-2xl font-bold mb-3">Stay Ahead of the Curve</h2>
+      <p class="text-gray-400 mb-6">Get weekly insights on tech, career tips, and new course launches.</p>
+      <div class="flex gap-3">
+        <input type="email" placeholder="your@email.com" class="flex-1 bg-navy border border-white/10 rounded-xl px-5 py-3 text-white text-sm"/>
+        <button class="btn-gold px-6 py-3 rounded-xl text-sm">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy-light border-t border-white/5 py-16">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-indigo flex items-center justify-center"><span class="text-white font-bold text-sm">E</span></div>
+          <span class="font-serif font-bold text-lg">EduVerse</span>
+        </div>
+        <p class="text-gray-500 text-sm leading-relaxed mb-4">The next-generation platform for structured, live, and career-focused learning.</p>
+        <div class="flex gap-3">
+          <a href="#" class="w-8 h-8 glass rounded-full flex items-center justify-center text-gray-400 hover:text-indigo-light transition-all"><i class="fab fa-twitter text-sm"></i></a>
+          <a href="#" class="w-8 h-8 glass rounded-full flex items-center justify-center text-gray-400 hover:text-indigo-light transition-all"><i class="fab fa-linkedin text-sm"></i></a>
+          <a href="#" class="w-8 h-8 glass rounded-full flex items-center justify-center text-gray-400 hover:text-indigo-light transition-all"><i class="fab fa-youtube text-sm"></i></a>
+          <a href="#" class="w-8 h-8 glass rounded-full flex items-center justify-center text-gray-400 hover:text-indigo-light transition-all"><i class="fab fa-instagram text-sm"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-4 text-sm">Platform</h4>
+        <ul class="space-y-2 text-gray-500 text-sm">
+          <li><a href="#" class="hover:text-indigo-light transition-all">Courses</a></li>
+          <li><a href="#" class="hover:text-indigo-light transition-all">Live Classes</a></li>
+          <li><a href="#" class="hover:text-indigo-light transition-all">Batches</a></li>
+          <li><a href="#" class="hover:text-indigo-light transition-all">Certificates</a></li>
+          <li><a href="#" class="hover:text-indigo-light transition-all">Leaderboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-4 text-sm">Company</h4>
+        <ul class="space-y-2 text-gray-500 text-sm">
+          <li><a href="#" class="hover:text-indigo-light transition-all">About Us</a></li>
+          <li><a href="#" class="hover:text-indigo-light transition-all">Careers</a></li>
+          <li><a href="#" class="hover:text-indigo-light transition-all">Blog</a></li>
+          <li><a href="#" class="hover:text-indigo-light transition-all">Press</a></li>
+          <li><a href="#" class="hover:text-indigo-light transition-all">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-4 text-sm">Legal</h4>
+        <ul class="space-y-2 text-gray-500 text-sm">
+          <li><a href="#" class="hover:text-indigo-light transition-all">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-indigo-light transition-all">Terms of Service</a></li>
+          <li><a href="#" class="hover:text-indigo-light transition-all">Cookie Policy</a></li>
+          <li><a href="#" class="hover:text-indigo-light transition-all">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-gray-600 text-sm">© 2026 EduVerse Technologies Pvt Ltd. All rights reserved.</p>
+      <p class="text-gray-600 text-sm">Made with ❤️ for learners worldwide</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ── PAGE: CATALOGUE ─────────────────────────── -->
+<div id="page-catalogue" class="page">
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <h1 class="font-serif text-3xl font-bold mb-2">Course Catalogue</h1>
+    <p class="text-gray-400 mb-8">480+ courses across all batches</p>
+    <div class="flex gap-6">
+      <!-- Sidebar -->
+      <div class="hidden lg:block w-64 shrink-0">
+        <div class="card p-5 sticky top-24">
+          <h3 class="font-semibold mb-4">Filters</h3>
+          <!-- Category -->
+          <div class="mb-5">
+            <h4 class="text-sm font-medium text-gray-400 mb-3">Category</h4>
+            <div class="space-y-2">
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="rounded accent-indigo"/> Web Development</label>
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="rounded accent-indigo" checked/> Data Science</label>
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="rounded accent-indigo"/> UI/UX Design</label>
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="rounded accent-indigo"/> DevOps</label>
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="rounded accent-indigo"/> Mobile Dev</label>
+            </div>
+          </div>
+          <!-- Level -->
+          <div class="mb-5">
+            <h4 class="text-sm font-medium text-gray-400 mb-3">Level</h4>
+            <div class="space-y-2">
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="accent-indigo"/> Beginner</label>
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="accent-indigo" checked/> Intermediate</label>
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="accent-indigo"/> Advanced</label>
+            </div>
+          </div>
+          <!-- Batch Type -->
+          <div class="mb-5">
+            <h4 class="text-sm font-medium text-gray-400 mb-3">Batch Type</h4>
+            <div class="space-y-2">
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="accent-indigo"/> <span class="badge-alpha">Alpha</span></label>
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="accent-indigo" checked/> <span class="badge-beta">Beta</span></label>
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="accent-indigo"/> <span class="badge-pro">Pro</span></label>
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="accent-indigo"/> <span class="badge-free">Free</span></label>
+            </div>
+          </div>
+          <!-- Price -->
+          <div class="mb-5">
+            <h4 class="text-sm font-medium text-gray-400 mb-3">Price</h4>
+            <input type="range" min="0" max="10000" value="5000" class="w-full accent-indigo"/>
+            <div class="flex justify-between text-xs text-gray-500 mt-1"><span>₹0</span><span>₹10,000</span></div>
+          </div>
+          <!-- Rating -->
+          <div class="mb-5">
+            <h4 class="text-sm font-medium text-gray-400 mb-3">Rating</h4>
+            <div class="space-y-2">
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="rating" class="accent-indigo"/> 4.5★ & above</label>
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="rating" class="accent-indigo" checked/> 4.0★ & above</label>
+              <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="rating" class="accent-indigo"/> 3.5★ & above</label>
+            </div>
+          </div>
+          <button class="btn-primary w-full py-2 rounded-xl text-sm">Apply Filters</button>
+        </div>
+      </div>
+      <!-- Main -->
+      <div class="flex-1">
+        <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+          <p class="text-gray-400 text-sm">Showing <span class="text-white">48</span> results</p>
+          <select class="bg-navy-light border border-white/10 rounded-lg px-3 py-2 text-sm text-gray-300">
+            <option>Most Popular</option>
+            <option>Newest</option>
+            <option>Highest Rated</option>
+            <option>Price: Low to High</option>
+          </select>
+        </div>
+        <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5" id="catalogue-courses"></div>
+        <!-- Pagination -->
+        <div class="flex items-center justify-center gap-2 mt-10">
+          <button class="w-9 h-9 rounded-lg glass border border-white/10 text-gray-400 text-sm hover:border-indigo/50 transition-all">‹</button>
+          <button class="w-9 h-9 rounded-lg bg-indigo text-white text-sm font-medium">1</button>
+          <button class="w-9 h-9 rounded-lg glass border border-white/10 text-gray-400 text-sm hover:border-indigo/50 transition-all">2</button>
+          <button class="w-9 h-9 rounded-lg glass border border-white/10 text-gray-400 text-sm hover:border-indigo/50 transition-all">3</button>
+          <button class="w-9 h-9 rounded-lg glass border border-white/10 text-gray-400 text-sm hover:border-indigo/50 transition-all">›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: COURSE DETAIL ─────────────────────────── -->
+<div id="page-course-detail" class="page">
+  <!-- Hero Banner -->
+  <div class="bg-navy-light border-b border-white/5 py-10">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-sm text-gray-500 mb-3"><span onclick="navigate('home')" class="hover:text-white cursor-pointer">Home</span> › <span onclick="navigate('catalogue')" class="hover:text-white cursor-pointer">Courses</span> › <span class="text-indigo-light">Full Stack Development</span></div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="md:col-span-2">
+          <div class="flex gap-3 mb-4"><span class="badge-alpha">Alpha Batch</span><span class="px-3 py-0.5 rounded-full bg-blue-500/20 text-blue-400 text-xs font-medium border border-blue-500/30">Web Development</span></div>
+          <h1 class="font-serif text-3xl md:text-4xl font-bold mb-4">Complete Full Stack Development with React, Node.js & AWS</h1>
+          <p class="text-gray-400 mb-4 leading-relaxed">Master the entire web development stack from frontend to backend. Build 12 real-world projects, deploy on AWS, and get job-ready in 6 months.</p>
+          <div class="flex items-center gap-4 flex-wrap text-sm">
+            <div class="flex items-center gap-1"><i class="fa fa-star star"></i><span class="font-bold text-white ml-1">4.9</span><span class="text-gray-500">(2,847 ratings)</span></div>
+            <span class="text-gray-500">•</span><span class="text-gray-400"><i class="fa fa-users mr-1"></i>18,450 students</span>
+            <span class="text-gray-500">•</span><span class="text-gray-400"><i class="fa fa-clock mr-1"></i>Last updated Jan 2026</span>
+          </div>
+          <div class="flex items-center gap-2 mt-4">
+            <div class="w-8 h-8 rounded-full bg-indigo/30 flex items-center justify-center text-xs font-bold">JD</div>
+            <span class="text-sm text-gray-400">Created by <span class="text-indigo-light cursor-pointer hover:underline">John Doe</span> & <span class="text-indigo-light cursor-pointer hover:underline">Anjali Mehta</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Content + Sidebar -->
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="md:col-span-2">
+        <!-- Tabs -->
+        <div class="flex gap-2 mb-8 border-b border-white/10">
+          <button class="tab-btn active" onclick="switchTab(this,'ct')">Overview</button>
+          <button class="tab-btn" onclick="switchTab(this,'ct')">Curriculum</button>
+          <button class="tab-btn" onclick="switchTab(this,'ct')">Instructor</button>
+          <button class="tab-btn" onclick="switchTab(this,'ct')">Reviews</button>
+        </div>
+        <!-- What you'll learn -->
+        <div class="card p-6 mb-6">
+          <h3 class="font-serif font-bold text-xl mb-4">What You'll Learn</h3>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="flex gap-2 text-sm"><i class="fa fa-check text-green-400 mt-0.5 shrink-0"></i><span class="text-gray-300">Build full-stack apps with React & Node.js</span></div>
+            <div class="flex gap-2 text-sm"><i class="fa fa-check text-green-400 mt-0.5 shrink-0"></i><span class="text-gray-300">Deploy production apps on AWS</span></div>
+            <div class="flex gap-2 text-sm"><i class="fa fa-check text-green-400 mt-0.5 shrink-0"></i><span class="text-gray-300">Master SQL & NoSQL databases</span></div>
+            <div class="flex gap-2 text-sm"><i class="fa fa-check text-green-400 mt-0.5 shrink-0"></i><span class="text-gray-300">REST API design & GraphQL</span></div>
+            <div class="flex gap-2 text-sm"><i class="fa fa-check text-green-400 mt-0.5 shrink-0"></i><span class="text-gray-300">Docker & Kubernetes basics</span></div>
+            <div class="flex gap-2 text-sm"><i class="fa fa-check text-green-400 mt-0.5 shrink-0"></i><span class="text-gray-300">Authentication & authorization</span></div>
+          </div>
+        </div>
+        <!-- Curriculum Accordion -->
+        <div>
+          <h3 class="font-serif font-bold text-xl mb-4">Curriculum <span class="text-gray-500 font-normal text-sm ml-2">8 sections • 64 lessons • 42.5 hours</span></h3>
+          <div id="curriculum-accordion" class="space-y-2"></div>
+        </div>
+        <!-- Reviews -->
+        <div class="mt-8">
+          <h3 class="font-serif font-bold text-xl mb-4">Student Reviews</h3>
+          <div class="card p-6">
+            <div class="flex gap-8 items-center mb-6">
+              <div class="text-center"><div class="text-6xl font-black text-gold">4.9</div><div class="flex gap-1 my-1"><i class="fa fa-star star text-sm"></i><i class="fa fa-star star text-sm"></i><i class="fa fa-star star text-sm"></i><i class="fa fa-star star text-sm"></i><i class="fa fa-star star text-sm"></i></div><div class="text-xs text-gray-500">Course Rating</div></div>
+              <div class="flex-1 space-y-2">
+                <div class="flex items-center gap-3"><div class="flex gap-0.5 shrink-0"><i class="fa fa-star star text-xs"></i><i class="fa fa-star star text-xs"></i><i class="fa fa-star star text-xs"></i><i class="fa fa-star star text-xs"></i><i class="fa fa-star star text-xs"></i></div><div class="flex-1 bg-white/10 rounded h-2"><div class="rating-bar-fill h-2 rounded bg-gold" style="width:78%"></div></div><span class="text-xs text-gray-500 w-8">78%</span></div>
+                <div class="flex items-center gap-3"><div class="flex gap-0.5 shrink-0"><i class="fa fa-star star text-xs"></i><i class="fa fa-star star text-xs"></i><i class="fa fa-star star text-xs"></i><i class="fa fa-star star text-xs"></i><i class="fa fa-star text-xs text-gray-600"></i></div><div class="flex-1 bg-white/10 rounded h-2"><div class="rating-bar-fill h-2 rounded bg-gold" style="width:14%"></div></div><span class="text-xs text-gray-500 w-8">14%</span></div>
+                <div class="flex items-center gap-3"><div class="flex gap-0.5 shrink-0"><i class="fa fa-star star text-xs"></i><i class="fa fa-star star text-xs"></i><i class="fa fa-star star text-xs"></i><i class="fa fa-star text-xs text-gray-600"></i><i class="fa fa-star text-xs text-gray-600"></i></div><div class="flex-1 bg-white/10 rounded h-2"><div class="rating-bar-fill h-2 rounded bg-gold" style="width:5%"></div></div><span class="text-xs text-gray-500 w-8">5%</span></div>
+                <div class="flex items-center gap-3"><div class="flex gap-0.5 shrink-0"><i class="fa fa-star star text-xs"></i><i class="fa fa-star star text-xs"></i><i class="fa fa-star text-xs text-gray-600"></i><i class="fa fa-star text-xs text-gray-600"></i><i class="fa fa-star text-xs text-gray-600"></i></div><div class="flex-1 bg-white/10 rounded h-2"><div class="rating-bar-fill h-2 rounded bg-gold" style="width:2%"></div></div><span class="text-xs text-gray-500 w-8">2%</span></div>
+                <div class="flex items-center gap-3"><div class="flex gap-0.5 shrink-0"><i class="fa fa-star star text-xs"></i><i class="fa fa-star text-xs text-gray-600"></i><i class="fa fa-star text-xs text-gray-600"></i><i class="fa fa-star text-xs text-gray-600"></i><i class="fa fa-star text-xs text-gray-600"></i></div><div class="flex-1 bg-white/10 rounded h-2"><div class="rating-bar-fill h-2 rounded bg-gold" style="width:1%"></div></div><span class="text-xs text-gray-500 w-8">1%</span></div>
+              </div>
+            </div>
+            <div class="space-y-5">
+              <div class="border-b border-white/5 pb-5"><div class="flex items-center gap-3 mb-2"><div class="w-9 h-9 rounded-full bg-indigo/30 flex items-center justify-center text-sm font-bold">AM</div><div><div class="font-medium text-sm">Aryan Malhotra</div><div class="flex gap-0.5"><i class="fa fa-star star text-xs"></i><i class="fa fa-star star text-xs"></i><i class="fa fa-star star text-xs"></i><i class="fa fa-star star text-xs"></i><i class="fa fa-star star text-xs"></i></div></div><span class="text-gray-500 text-xs ml-auto">2 weeks ago</span></div><p class="text-gray-300 text-sm leading-relaxed">Absolutely fantastic course. The way John explains complex concepts is incredible. Landed my first dev job after completing this!</p></div>
+              <div><div class="flex items-center gap-3 mb-2"><div class="w-9 h-9 rounded-full bg-green-600/30 flex items-center justify-center text-sm font-bold text-green-400">SP</div><div><div class="font-medium text-sm">Shreya Patel</div><div class="flex gap-0.5"><i class="fa fa-star star text-xs"></i><i class="fa fa-star star text-xs"></i><i class="fa fa-star star text-xs"></i><i class="fa fa-star star text-xs"></i><i class="fa fa-star-half-alt star text-xs"></i></div></div><span class="text-gray-500 text-xs ml-auto">1 month ago</span></div><p class="text-gray-300 text-sm leading-relaxed">Best full-stack course on EduVerse. Very practical, project-based approach. The live doubt sessions during Alpha Batch were invaluable.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Sticky Sidebar -->
+      <div class="md:col-span-1">
+        <div class="card p-0 overflow-hidden sticky top-24">
+          <div class="bg-navy-mid h-44 flex items-center justify-center cursor-pointer hover:opacity-90 transition-all relative">
+            <div class="w-16 h-16 bg-indigo/50 rounded-full flex items-center justify-center backdrop-blur-sm"><i class="fa fa-play text-white text-xl"></i></div>
+            <div class="absolute bottom-3 left-3 text-xs text-white bg-black/60 px-2 py-1 rounded">Preview: 3 free lessons</div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-baseline gap-2 mb-1"><span class="text-3xl font-black text-white">₹4,999</span><span class="text-gray-500 line-through text-sm">₹14,999</span><span class="text-green-400 text-sm font-semibold">67% off</span></div>
+            <!-- Countdown -->
+            <div class="bg-red-500/10 border border-red-500/30 rounded-lg p-3 mb-4 flex items-center gap-2">
+              <i class="fa fa-clock text-red-400 text-sm"></i>
+              <span class="text-xs text-red-400">Offer ends in <strong id="cd-detail">23:45:12</strong></span>
+            </div>
+            <button class="btn-primary w-full py-3 rounded-xl text-base mb-3">Enroll Now</button>
+            <button class="btn-ghost w-full py-3 rounded-xl text-sm mb-4">Add to Wishlist <i class="fa fa-heart ml-2"></i></button>
+            <p class="text-xs text-gray-500 text-center mb-4">30-Day Money-Back Guarantee</p>
+            <h4 class="font-semibold text-sm mb-3">This course includes:</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li class="flex gap-2"><i class="fa fa-video text-indigo-light mt-0.5 w-4"></i>42.5 hours on-demand video</li>
+              <li class="flex gap-2"><i class="fa fa-broadcast-tower text-red-400 mt-0.5 w-4"></i>12 live Q&A sessions</li>
+              <li class="flex gap-2"><i class="fa fa-code text-green-400 mt-0.5 w-4"></i>Source code for all projects</li>
+              <li class="flex gap-2"><i class="fa fa-mobile-alt text-blue-400 mt-0.5 w-4"></i>Access on mobile & desktop</li>
+              <li class="flex gap-2"><i class="fa fa-infinity text-purple-400 mt-0.5 w-4"></i>Full lifetime access</li>
+              <li class="flex gap-2"><i class="fa fa-certificate text-gold mt-0.5 w-4"></i>Certificate of completion</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: LIVE VIEWER ─────────────────────────── -->
+<div id="page-live-viewer" class="page" style="background:#060D1A;min-height:100vh">
+  <div class="max-w-screen-2xl mx-auto px-2 py-4">
+    <div class="flex gap-3 items-center mb-3 px-2">
+      <div class="live-dot"></div>
+      <span class="text-red-400 font-bold text-sm">LIVE</span>
+      <span class="text-white font-semibold">Advanced React Patterns & Performance Optimization</span>
+      <span class="badge-alpha ml-2">Alpha Batch</span>
+      <span class="ml-auto text-gray-500 text-sm"><i class="fa fa-eye mr-1"></i>1,247 watching</span>
+    </div>
+    <div class="flex gap-3" style="height:calc(100vh - 120px)">
+      <!-- Video Player -->
+      <div class="flex-1 flex flex-col">
+        <div class="relative bg-black rounded-xl overflow-hidden flex-1 flex items-center justify-center" style="background:linear-gradient(135deg,#0a0a1a,#1a1a2e)">
+          <div class="text-center">
+            <div class="w-24 h-24 bg-red-500/20 border-2 border-red-500 rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse"><i class="fa fa-video text-red-400 text-3xl"></i></div>
+            <p class="text-gray-400">Instructor's Camera Feed</p>
+            <p class="text-gray-600 text-sm mt-1">John Doe — React Expert</p>
+          </div>
+          <!-- Video controls -->
+          <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80">
+            <div class="mb-2"><div class="bg-white/20 rounded h-1 cursor-pointer"><div class="bg-red-500 rounded h-1" style="width:35%"></div></div></div>
+            <div class="flex items-center gap-3">
+              <button class="text-white hover:text-indigo-light transition-all"><i class="fa fa-play text-sm"></i></button>
+              <button class="text-white hover:text-indigo-light transition-all"><i class="fa fa-volume-up text-sm"></i></button>
+              <span class="text-white text-xs">00:34:12 / Live</span>
+              <div class="ml-auto flex gap-3">
+                <select class="bg-black/50 text-white text-xs border border-white/20 rounded px-2 py-1"><option>Auto (1080p)</option><option>720p</option><option>480p</option></select>
+                <button class="text-white hover:text-indigo-light transition-all text-sm"><i class="fa fa-external-link-alt"></i></button>
+                <button class="text-white hover:text-indigo-light transition-all text-sm"><i class="fa fa-expand"></i></button>
+              </div>
+            </div>
+          </div>
+          <!-- Instructor card -->
+          <div class="absolute top-4 right-4 glass rounded-xl p-3 flex items-center gap-2 border border-white/10">
+            <div class="w-10 h-10 rounded-full bg-indigo/50 flex items-center justify-center font-bold">JD</div>
+            <div><div class="text-xs font-semibold">John Doe</div><div class="text-xs text-green-400">● Presenting</div></div>
+          </div>
+        </div>
+        <!-- Bottom bar -->
+        <div class="flex items-center gap-3 mt-3 px-2">
+          <button class="glass border border-white/10 px-4 py-2 rounded-xl text-sm flex items-center gap-2 hover:border-indigo/40 transition-all"><i class="fa fa-hand-paper text-gold"></i> Raise Hand</button>
+          <div class="flex gap-2">
+            <button class="glass border border-white/10 w-9 h-9 rounded-xl flex items-center justify-center text-base hover:bg-indigo/20 transition-all">👍</button>
+            <button class="glass border border-white/10 w-9 h-9 rounded-xl flex items-center justify-center text-base hover:bg-indigo/20 transition-all">🔥</button>
+            <button class="glass border border-white/10 w-9 h-9 rounded-xl flex items-center justify-center text-base hover:bg-indigo/20 transition-all">👏</button>
+            <button class="glass border border-white/10 w-9 h-9 rounded-xl flex items-center justify-center text-base hover:bg-indigo/20 transition-all">❤️</button>
+          </div>
+          <!-- Next session countdown -->
+          <div class="ml-auto glass border border-indigo/20 px-4 py-2 rounded-xl text-xs flex items-center gap-2">
+            <i class="fa fa-calendar text-indigo-light"></i>
+            <span class="text-gray-400">Next session in <span class="text-white font-bold">2h 14m</span></span>
+          </div>
+        </div>
+      </div>
+      <!-- Right Panel -->
+      <div class="w-80 shrink-0 flex flex-col glass rounded-xl border border-white/10">
+        <div class="flex border-b border-white/10">
+          <button class="flex-1 py-2.5 text-xs font-medium text-indigo-light border-b-2 border-indigo">Chat</button>
+          <button class="flex-1 py-2.5 text-xs font-medium text-gray-500 hover:text-white transition-all">Q&A <span class="bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full ml-1">7</span></button>
+          <button class="flex-1 py-2.5 text-xs font-medium text-gray-500 hover:text-white transition-all">Participants <span class="text-gray-500">1.2K</span></button>
+        </div>
+        <!-- Chat messages -->
+        <div class="flex-1 overflow-y-auto p-3 space-y-3" style="max-height:calc(100vh - 260px)">
+          <div class="flex gap-2"><div class="w-6 h-6 rounded-full bg-purple-600 flex items-center justify-center text-xs shrink-0">P</div><div><span class="text-purple-400 text-xs font-medium">Priya</span><p class="text-gray-300 text-xs mt-0.5">This useMemo example is 🔥 so clear!</p></div></div>
+          <div class="flex gap-2"><div class="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center text-xs shrink-0">R</div><div><span class="text-blue-400 text-xs font-medium">Rahul</span><p class="text-gray-300 text-xs mt-0.5">Can you explain the virtualization part again?</p></div></div>
+          <div class="flex gap-2"><div class="w-6 h-6 rounded-full bg-green-600 flex items-center justify-center text-xs shrink-0">A</div><div><span class="text-green-400 text-xs font-medium">Anjali</span><p class="text-gray-300 text-xs mt-0.5">Perfect explanation! Thanks 👏👏</p></div></div>
+          <div class="flex gap-2"><div class="w-6 h-6 rounded-full bg-yellow-600 flex items-center justify-center text-xs shrink-0">K</div><div><span class="text-yellow-400 text-xs font-medium">Karan</span><p class="text-gray-300 text-xs mt-0.5">When do we cover the reconciliation algorithm?</p></div></div>
+          <div class="flex gap-2"><div class="w-6 h-6 rounded-full bg-pink-600 flex items-center justify-center text-xs shrink-0">S</div><div><span class="text-pink-400 text-xs font-medium">Sneha</span><p class="text-gray-300 text-xs mt-0.5">Could you share the repo link please?</p></div></div>
+        </div>
+        <div class="p-3 border-t border-white/10">
+          <div class="flex gap-2">
+            <input type="text" placeholder="Send a message..." class="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white"/>
+            <button class="btn-primary px-3 py-2 rounded-lg text-xs"><i class="fa fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: DASHBOARD ─────────────────────────── -->
+<div id="page-dashboard" class="page">
+  <div class="flex">
+    <!-- Student Sidebar -->
+    <div class="student-sidebar hidden md:flex flex-col sticky top-16 h-[calc(100vh-64px)] shrink-0 pt-6">
+      <div class="px-5 mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo to-purple-600 flex items-center justify-center font-bold text-lg">AS</div>
+          <div>
+            <div class="font-semibold text-sm">Aryan Sharma</div>
+            <div class="badge-alpha text-xs mt-1">Alpha Batch</div>
+          </div>
+        </div>
+      </div>
+      <nav class="flex-1 px-3 space-y-1">
+        <div class="s-nav active" onclick="navigate('dashboard')"><i class="fa fa-th-large w-4"></i>Overview</div>
+        <div class="s-nav" onclick="navigate('my-courses')"><i class="fa fa-book-open w-4"></i>My Courses</div>
+        <div class="s-nav" onclick="navigate('live-viewer')"><i class="fa fa-broadcast-tower w-4"></i>Live Sessions</div>
+        <div class="s-nav" onclick="navigate('certificate')"><i class="fa fa-certificate w-4"></i>Certificates</div>
+        <div class="s-nav" onclick="navigate('dashboard')"><i class="fa fa-tasks w-4"></i>Assignments</div>
+        <div class="s-nav" onclick="navigate('dashboard')"><i class="fa fa-comment w-4"></i>Messages</div>
+        <div class="s-nav" onclick="navigate('dashboard')"><i class="fa fa-trophy w-4"></i>Leaderboard</div>
+        <div class="s-nav" onclick="navigate('profile')"><i class="fa fa-cog w-4"></i>Settings</div>
+      </nav>
+      <div class="px-3 pb-6 mt-auto"><div class="s-nav text-red-400 hover:bg-red-500/10"><i class="fa fa-sign-out-alt w-4"></i>Logout</div></div>
+    </div>
+    <!-- Dashboard Main -->
+    <div class="flex-1 p-4 md:p-8">
+      <!-- Welcome Banner -->
+      <div class="card p-6 mb-6 flex items-center justify-between" style="background:linear-gradient(135deg,#0F2044,#1a2f5e)">
+        <div>
+          <h2 class="font-serif text-2xl font-bold mb-1">Welcome back, Aryan! 👋</h2>
+          <p class="text-gray-400 text-sm">You're on a <span class="text-gold font-bold">14-day streak</span>! Keep it up!</p>
+        </div>
+        <div class="text-center hidden sm:block">
+          <div class="w-16 h-16 rounded-full border-4 border-gold flex items-center justify-center bg-gold/10">
+            <div class="text-2xl font-black text-gold">🔥</div>
+          </div>
+          <div class="text-xs text-gray-500 mt-1">14 Day Streak</div>
+        </div>
+      </div>
+      <!-- Stat Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="card p-5"><div class="flex items-center justify-between mb-3"><div class="w-9 h-9 bg-indigo/20 rounded-xl flex items-center justify-center"><i class="fa fa-book text-indigo-light"></i></div><span class="text-green-400 text-xs">+2 this month</span></div><div class="text-2xl font-bold">6</div><div class="text-gray-500 text-sm">Courses Enrolled</div></div>
+        <div class="card p-5"><div class="flex items-center justify-between mb-3"><div class="w-9 h-9 bg-gold/10 rounded-xl flex items-center justify-center"><i class="fa fa-clock text-gold"></i></div><span class="text-green-400 text-xs">+8h this week</span></div><div class="text-2xl font-bold">148</div><div class="text-gray-500 text-sm">Hours Learned</div></div>
+        <div class="card p-5"><div class="flex items-center justify-between mb-3"><div class="w-9 h-9 bg-green-500/20 rounded-xl flex items-center justify-center"><i class="fa fa-certificate text-green-400"></i></div><span class="text-gray-500 text-xs">3 in progress</span></div><div class="text-2xl font-bold">4</div><div class="text-gray-500 text-sm">Certificates Earned</div></div>
+        <div class="card p-5"><div class="flex items-center justify-between mb-3"><div class="w-9 h-9 bg-red-500/20 rounded-xl flex items-center justify-center"><i class="fa fa-exclamation text-red-400"></i></div><span class="text-red-400 text-xs">2 overdue</span></div><div class="text-2xl font-bold">3</div><div class="text-gray-500 text-sm">Assignments Pending</div></div>
+      </div>
+      <!-- Continue Learning -->
+      <h3 class="font-serif font-bold text-xl mb-4">Continue Learning</h3>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+        <div class="card p-4 cursor-pointer" onclick="navigate('course-detail')">
+          <div class="h-28 rounded-xl bg-gradient-to-br from-indigo/30 to-purple-600/20 mb-3 flex items-center justify-center"><i class="fa fa-code text-4xl text-indigo-light opacity-50"></i></div>
+          <div class="flex gap-2 mb-2"><span class="badge-alpha">Alpha</span></div>
+          <div class="font-medium text-sm mb-2 leading-snug">Full Stack Development with React & Node.js</div>
+          <div class="mb-3"><div class="flex justify-between text-xs text-gray-500 mb-1"><span>Progress</span><span class="text-indigo-light font-semibold">68%</span></div><div class="bg-white/10 rounded-full h-2"><div class="bg-indigo h-2 rounded-full" style="width:68%"></div></div></div>
+          <button class="btn-primary w-full py-2 rounded-xl text-sm">Resume</button>
+        </div>
+        <div class="card p-4 cursor-pointer" onclick="navigate('course-detail')">
+          <div class="h-28 rounded-xl bg-gradient-to-br from-green-600/20 to-teal-600/20 mb-3 flex items-center justify-center"><i class="fa fa-chart-bar text-4xl text-green-400 opacity-50"></i></div>
+          <div class="flex gap-2 mb-2"><span class="badge-beta">Beta</span></div>
+          <div class="font-medium text-sm mb-2 leading-snug">Data Science & Machine Learning Bootcamp</div>
+          <div class="mb-3"><div class="flex justify-between text-xs text-gray-500 mb-1"><span>Progress</span><span class="text-indigo-light font-semibold">34%</span></div><div class="bg-white/10 rounded-full h-2"><div class="bg-indigo h-2 rounded-full" style="width:34%"></div></div></div>
+          <button class="btn-primary w-full py-2 rounded-xl text-sm">Resume</button>
+        </div>
+        <div class="card p-4 cursor-pointer" onclick="navigate('course-detail')">
+          <div class="h-28 rounded-xl bg-gradient-to-br from-pink-600/20 to-red-600/20 mb-3 flex items-center justify-center"><i class="fa fa-paint-brush text-4xl text-pink-400 opacity-50"></i></div>
+          <div class="flex gap-2 mb-2"><span class="badge-pro">Pro</span></div>
+          <div class="font-medium text-sm mb-2 leading-snug">Advanced UI/UX Design Masterclass</div>
+          <div class="mb-3"><div class="flex justify-between text-xs text-gray-500 mb-1"><span>Progress</span><span class="text-indigo-light font-semibold">91%</span></div><div class="bg-white/10 rounded-full h-2"><div class="bg-indigo h-2 rounded-full" style="width:91%"></div></div></div>
+          <button class="btn-gold w-full py-2 rounded-xl text-sm">Almost done! 🎉</button>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Upcoming Sessions -->
+        <div class="card p-5">
+          <h3 class="font-semibold mb-4 flex items-center gap-2"><i class="fa fa-calendar text-indigo-light"></i>Upcoming Live Sessions</h3>
+          <div class="space-y-3">
+            <div class="bg-navy p-3 rounded-xl flex items-center gap-3 border border-white/5">
+              <div class="text-center bg-indigo/20 rounded-lg p-2 w-12"><div class="text-lg font-bold leading-none">15</div><div class="text-xs text-gray-500">APR</div></div>
+              <div class="flex-1"><div class="font-medium text-sm">React Hooks Deep Dive</div><div class="text-xs text-gray-500">10:00 AM IST • <span class="badge-alpha">Alpha</span></div></div>
+              <button class="btn-primary px-3 py-1.5 rounded-lg text-xs">Join</button>
+            </div>
+            <div class="bg-navy p-3 rounded-xl flex items-center gap-3 border border-white/5">
+              <div class="text-center bg-gold/10 rounded-lg p-2 w-12"><div class="text-lg font-bold leading-none">17</div><div class="text-xs text-gray-500">APR</div></div>
+              <div class="flex-1"><div class="font-medium text-sm">System Design Patterns</div><div class="text-xs text-gray-500">6:00 PM IST • <span class="badge-beta">Beta</span></div></div>
+              <button class="btn-ghost px-3 py-1.5 rounded-lg text-xs">Remind</button>
+            </div>
+            <div class="bg-navy p-3 rounded-xl flex items-center gap-3 border border-white/5">
+              <div class="text-center bg-purple-600/20 rounded-lg p-2 w-12"><div class="text-lg font-bold leading-none">20</div><div class="text-xs text-gray-500">APR</div></div>
+              <div class="flex-1"><div class="font-medium text-sm">ML Model Deployment</div><div class="text-xs text-gray-500">2:00 PM IST • <span class="badge-pro">Pro</span></div></div>
+              <button class="btn-ghost px-3 py-1.5 rounded-lg text-xs">Remind</button>
+            </div>
+          </div>
+        </div>
+        <!-- Achievement Badges -->
+        <div class="card p-5">
+          <h3 class="font-semibold mb-4 flex items-center gap-2"><i class="fa fa-medal text-gold"></i>Achievement Badges</h3>
+          <div class="grid grid-cols-4 gap-3">
+            <div class="text-center"><div class="w-14 h-14 mx-auto bg-gold/20 rounded-2xl flex items-center justify-center text-2xl mb-1 border-2 border-gold/40">🔥</div><div class="text-xs text-gray-400">Streak 14</div></div>
+            <div class="text-center"><div class="w-14 h-14 mx-auto bg-indigo/20 rounded-2xl flex items-center justify-center text-2xl mb-1 border-2 border-indigo/40">⚡</div><div class="text-xs text-gray-400">Fast Learner</div></div>
+            <div class="text-center"><div class="w-14 h-14 mx-auto bg-green-500/20 rounded-2xl flex items-center justify-center text-2xl mb-1 border-2 border-green-500/40">🏆</div><div class="text-xs text-gray-400">Top 10%</div></div>
+            <div class="text-center"><div class="w-14 h-14 mx-auto bg-purple-600/20 rounded-2xl flex items-center justify-center text-2xl mb-1 border-2 border-purple-600/40">🎓</div><div class="text-xs text-gray-400">4 Certs</div></div>
+            <div class="text-center opacity-40"><div class="w-14 h-14 mx-auto bg-white/5 rounded-2xl flex items-center justify-center text-2xl mb-1 border-2 border-white/10">🌟</div><div class="text-xs text-gray-600">Star Pupil</div></div>
+            <div class="text-center opacity-40"><div class="w-14 h-14 mx-auto bg-white/5 rounded-2xl flex items-center justify-center text-2xl mb-1 border-2 border-white/10">💎</div><div class="text-xs text-gray-600">Diamond</div></div>
+            <div class="text-center opacity-40"><div class="w-14 h-14 mx-auto bg-white/5 rounded-2xl flex items-center justify-center text-2xl mb-1 border-2 border-white/10">🚀</div><div class="text-xs text-gray-600">Rocketship</div></div>
+            <div class="text-center opacity-40"><div class="w-14 h-14 mx-auto bg-white/5 rounded-2xl flex items-center justify-center text-2xl mb-1 border-2 border-white/10">👑</div><div class="text-xs text-gray-600">Crown</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: MY COURSES ─────────────────────────── -->
+<div id="page-my-courses" class="page">
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <h1 class="font-serif text-3xl font-bold mb-2">My Courses</h1>
+    <div class="flex gap-2 mb-8 overflow-x-auto">
+      <button class="tab-btn active" onclick="switchTab(this,'mc')">All (6)</button>
+      <button class="tab-btn" onclick="switchTab(this,'mc')">In Progress (3)</button>
+      <button class="tab-btn" onclick="switchTab(this,'mc')">Completed (2)</button>
+      <button class="tab-btn" onclick="switchTab(this,'mc')">Archived (1)</button>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="card p-0 overflow-hidden">
+        <div class="h-36 bg-gradient-to-br from-indigo/30 to-purple-600/20 flex items-center justify-center relative"><i class="fa fa-code text-5xl text-indigo-light opacity-40"></i><span class="badge-alpha absolute top-3 left-3">Alpha</span></div>
+        <div class="p-4"><div class="font-medium text-sm mb-1 leading-snug">Full Stack Development with React & Node.js</div><div class="text-xs text-gray-500 mb-3">Last accessed: Yesterday</div><div class="flex justify-between text-xs text-gray-500 mb-1"><span>68% complete</span></div><div class="bg-white/10 rounded-full h-2 mb-4"><div class="bg-indigo h-2 rounded-full" style="width:68%"></div></div><button class="btn-primary w-full py-2 rounded-xl text-sm">Resume</button></div>
+      </div>
+      <div class="card p-0 overflow-hidden">
+        <div class="h-36 bg-gradient-to-br from-green-600/20 to-teal-600/20 flex items-center justify-center relative"><i class="fa fa-chart-bar text-5xl text-green-400 opacity-40"></i><span class="badge-beta absolute top-3 left-3">Beta</span></div>
+        <div class="p-4"><div class="font-medium text-sm mb-1 leading-snug">Data Science & Machine Learning Bootcamp</div><div class="text-xs text-gray-500 mb-3">Last accessed: 3 days ago</div><div class="flex justify-between text-xs text-gray-500 mb-1"><span>34% complete</span></div><div class="bg-white/10 rounded-full h-2 mb-4"><div class="bg-indigo h-2 rounded-full" style="width:34%"></div></div><button class="btn-primary w-full py-2 rounded-xl text-sm">Resume</button></div>
+      </div>
+      <div class="card p-0 overflow-hidden">
+        <div class="h-36 bg-gradient-to-br from-pink-600/20 to-red-600/20 flex items-center justify-center relative"><i class="fa fa-paint-brush text-5xl text-pink-400 opacity-40"></i><span class="badge-pro absolute top-3 left-3">Pro</span><span class="absolute top-3 right-3 bg-green-500 text-white text-xs px-2 py-0.5 rounded-full font-semibold">✓ Completed</span></div>
+        <div class="p-4"><div class="font-medium text-sm mb-1 leading-snug">Advanced UI/UX Design Masterclass</div><div class="text-xs text-gray-500 mb-3">Completed: 15 Mar 2026</div><div class="flex justify-between text-xs text-gray-500 mb-1"><span>100% complete</span></div><div class="bg-white/10 rounded-full h-2 mb-4"><div class="bg-green-500 h-2 rounded-full" style="width:100%"></div></div><button onclick="navigate('certificate')" class="btn-gold w-full py-2 rounded-xl text-sm"><i class="fa fa-download mr-2"></i>Download Certificate</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: BATCH DETAIL ─────────────────────────── -->
+<div id="page-batch-detail" class="page">
+  <!-- Hero -->
+  <div class="relative overflow-hidden py-20" style="background:linear-gradient(135deg,#D97706,#F59E0B,#0A1628)">
+    <div class="max-w-7xl mx-auto px-4 relative z-10">
+      <div class="badge-alpha text-base px-4 py-1 mb-4 inline-block">★ Alpha Batch</div>
+      <h1 class="font-serif text-4xl md:text-5xl font-black mb-4 text-navy">Alpha Batch 2026</h1>
+      <p class="text-navy/80 text-lg mb-6 max-w-xl">The most comprehensive structured learning program. Live sessions 5x/week, expert mentorship, and guaranteed placement support.</p>
+      <div class="flex gap-6 text-navy/80 flex-wrap text-sm font-medium">
+        <span><i class="fa fa-users mr-2"></i>120/150 Seats Enrolled</span>
+        <span><i class="fa fa-fire mr-2 text-red-700"></i>Only 30 seats left!</span>
+        <span><i class="fa fa-calendar mr-2"></i>Starts May 1, 2026</span>
+        <span><i class="fa fa-clock mr-2"></i>6 Months Duration</span>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 py-12">
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="md:col-span-2">
+        <h2 class="font-serif text-2xl font-bold mb-6">Curriculum Timeline</h2>
+        <div class="space-y-4">
+          <div class="flex gap-4"><div class="w-12 h-12 bg-gold/20 border-2 border-gold rounded-full flex items-center justify-center text-gold font-bold shrink-0">W1</div><div class="flex-1 card p-4"><h4 class="font-semibold mb-1">Week 1-2: Foundations</h4><p class="text-gray-400 text-sm">HTML, CSS, JavaScript fundamentals. Git workflow. Dev environment setup.</p></div></div>
+          <div class="flex gap-4"><div class="w-12 h-12 bg-indigo/20 border-2 border-indigo rounded-full flex items-center justify-center text-indigo-light font-bold shrink-0">W3</div><div class="flex-1 card p-4"><h4 class="font-semibold mb-1">Week 3-6: React Fundamentals</h4><p class="text-gray-400 text-sm">React core concepts, hooks, state management, routing, and component patterns.</p></div></div>
+          <div class="flex gap-4"><div class="w-12 h-12 bg-purple-600/20 border-2 border-purple-600 rounded-full flex items-center justify-center text-purple-400 font-bold shrink-0">W7</div><div class="flex-1 card p-4"><h4 class="font-semibold mb-1">Week 7-10: Backend & APIs</h4><p class="text-gray-400 text-sm">Node.js, Express, REST APIs, authentication, SQL & NoSQL databases.</p></div></div>
+          <div class="flex gap-4"><div class="w-12 h-12 bg-green-600/20 border-2 border-green-600 rounded-full flex items-center justify-center text-green-400 font-bold shrink-0">W11</div><div class="flex-1 card p-4"><h4 class="font-semibold mb-1">Week 11-16: Deployment & Capstone</h4><p class="text-gray-400 text-sm">Docker, AWS deployment, CI/CD pipelines, and 3 capstone projects with code review.</p></div></div>
+        </div>
+        <!-- Instructors -->
+        <h2 class="font-serif text-2xl font-bold mt-10 mb-6">Your Instructors</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="card p-4 flex gap-4"><div class="w-14 h-14 rounded-2xl bg-indigo/30 flex items-center justify-center text-xl font-bold shrink-0">JD</div><div><div class="font-semibold">John Doe</div><div class="text-xs text-indigo-light mb-1">Full Stack Expert</div><div class="text-xs text-gray-400">10 yrs at Google & Meta. Author of React Performance book.</div></div></div>
+          <div class="card p-4 flex gap-4"><div class="w-14 h-14 rounded-2xl bg-gold/20 flex items-center justify-center text-xl font-bold text-gold shrink-0">AM</div><div><div class="font-semibold">Anjali Mehta</div><div class="text-xs text-gold mb-1">DevOps & Cloud</div><div class="text-xs text-gray-400">AWS Certified Solutions Architect. 8 yrs at Amazon.</div></div></div>
+        </div>
+      </div>
+      <!-- Enroll Sidebar -->
+      <div>
+        <div class="card p-6 sticky top-24">
+          <div class="text-center mb-6">
+            <div class="text-4xl font-black text-gold mb-1">₹24,999</div>
+            <div class="text-gray-500 line-through text-sm mb-1">₹59,999</div>
+            <div class="text-green-400 text-sm font-semibold">58% off — Limited time!</div>
+          </div>
+          <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-3 mb-4 text-center">
+            <p class="text-red-400 text-xs font-semibold">⚡ Only 30 seats remaining!</p>
+            <div class="text-white font-bold mt-1" id="batch-cd">3d 12h 45m</div>
+          </div>
+          <button class="btn-gold w-full py-3 rounded-xl text-base font-bold mb-3">Enroll in Alpha Batch</button>
+          <button class="btn-ghost w-full py-3 rounded-xl text-sm">Join Waiting List</button>
+          <div class="mt-5 space-y-2 text-sm text-gray-400">
+            <div class="flex gap-2"><i class="fa fa-check text-green-400 mt-0.5 w-4 shrink-0"></i>6 months of live classes</div>
+            <div class="flex gap-2"><i class="fa fa-check text-green-400 mt-0.5 w-4 shrink-0"></i>5 sessions/week with Q&A</div>
+            <div class="flex gap-2"><i class="fa fa-check text-green-400 mt-0.5 w-4 shrink-0"></i>Personal mentor support</div>
+            <div class="flex gap-2"><i class="fa fa-check text-green-400 mt-0.5 w-4 shrink-0"></i>Placement guarantee</div>
+            <div class="flex gap-2"><i class="fa fa-check text-green-400 mt-0.5 w-4 shrink-0"></i>Industry certificate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: CERTIFICATE ─────────────────────────── -->
+<div id="page-certificate" class="page bg-gray-100 min-h-screen py-10">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="text-center mb-8">
+      <h1 class="font-serif text-2xl font-bold" style="color:#0A1628">Your Certificate</h1>
+      <p class="text-gray-600 text-sm mt-1">Share your achievement with the world</p>
+    </div>
+    <!-- A4 Certificate -->
+    <div class="certificate-border rounded-2xl p-10 md:p-16 text-center mx-auto max-w-4xl" style="background:#FFFDF5;aspect-ratio:1.414">
+      <div class="border-4 border-amber-600/30 rounded-xl h-full flex flex-col items-center justify-center p-8 relative">
+        <!-- Seal -->
+        <div class="absolute top-6 right-6 w-20 h-20 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center shadow-xl">
+          <div class="text-center"><i class="fa fa-award text-white text-2xl"></i><div class="text-white text-xs font-bold mt-0.5">VERIFIED</div></div>
+        </div>
+        <!-- Logo -->
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 bg-indigo rounded-xl flex items-center justify-center"><span class="text-white font-bold">E</span></div>
+          <span class="font-serif font-bold text-2xl" style="color:#0A1628">EduVerse</span>
+        </div>
+        <p class="text-gray-500 text-sm tracking-widest uppercase mb-4">Certificate of Completion</p>
+        <p class="text-gray-600 mb-4">This certifies that</p>
+        <h2 class="font-serif text-5xl md:text-6xl font-black mb-4" style="color:#0A1628;font-family:Georgia,serif;font-style:italic">Aryan Sharma</h2>
+        <p class="text-gray-600 mb-2">has successfully completed the course</p>
+        <h3 class="font-serif text-xl font-bold mb-2" style="color:#4F46E5">Complete Full Stack Development with React, Node.js & AWS</h3>
+        <div class="flex items-center gap-3 mb-8"><span class="badge-alpha text-sm px-3 py-1">Alpha Batch 2026</span></div>
+        <div class="w-24 h-0.5 bg-amber-500 mx-auto mb-6"></div>
+        <!-- Footer info -->
+        <div class="flex items-end justify-between w-full">
+          <div class="text-center">
+            <div class="font-semibold text-sm" style="color:#0A1628">John Doe</div>
+            <div class="text-gray-500 text-xs">Lead Instructor</div>
+            <div class="w-24 h-px bg-gray-400 mt-2"></div>
+          </div>
+          <div class="text-center">
+            <div class="w-14 h-14 mx-auto border-2 border-gray-400 rounded flex items-center justify-center">
+              <div class="text-xs text-gray-500" style="font-size:6px;line-height:1">QR<br/>CODE</div>
+            </div>
+            <div class="text-xs text-gray-400 mt-1">Verify at eduverse.io</div>
+          </div>
+          <div class="text-center">
+            <div class="font-semibold text-sm" style="color:#0A1628">Mar 15, 2026</div>
+            <div class="text-gray-500 text-xs">Completion Date</div>
+            <div class="w-24 h-px bg-gray-400 mt-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Share Buttons -->
+    <div class="flex justify-center gap-4 mt-8 flex-wrap">
+      <button class="flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 text-white font-medium text-sm hover:bg-blue-700 transition-all"><i class="fab fa-linkedin"></i>LinkedIn</button>
+      <button class="flex items-center gap-2 px-6 py-3 rounded-xl bg-sky-500 text-white font-medium text-sm hover:bg-sky-600 transition-all"><i class="fab fa-twitter"></i>Twitter</button>
+      <button class="flex items-center gap-2 px-6 py-3 rounded-xl bg-green-600 text-white font-medium text-sm hover:bg-green-700 transition-all"><i class="fab fa-whatsapp"></i>WhatsApp</button>
+      <button class="flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo text-white font-medium text-sm hover:bg-indigo-dark transition-all"><i class="fa fa-download"></i>Download PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: AUTH ─────────────────────────── -->
+<div id="page-auth" class="page min-h-screen" style="background:#0A1628">
+  <div class="min-h-screen grid md:grid-cols-2">
+    <!-- Left illustration -->
+    <div class="hidden md:flex flex-col items-center justify-center p-12" style="background:linear-gradient(135deg,#0F2044,#1a2f5e)">
+      <div class="w-32 h-32 bg-indigo/30 rounded-3xl flex items-center justify-center mb-8 indigo-glow"><i class="fa fa-graduation-cap text-6xl text-indigo-light"></i></div>
+      <h2 class="font-serif text-3xl font-bold text-center mb-4">Start Your Learning Journey</h2>
+      <p class="text-gray-400 text-center leading-relaxed text-lg italic">"The beautiful thing about learning is that no one can take it away from you."</p>
+      <p class="text-gray-600 text-sm mt-3">— B.B. King</p>
+      <div class="flex gap-6 mt-12 text-center">
+        <div><div class="text-2xl font-bold text-gold">150K+</div><div class="text-gray-500 text-xs">Students</div></div>
+        <div><div class="text-2xl font-bold text-indigo-light">480+</div><div class="text-gray-500 text-xs">Courses</div></div>
+        <div><div class="text-2xl font-bold text-green-400">4.9★</div><div class="text-gray-500 text-xs">Rating</div></div>
+      </div>
+    </div>
+    <!-- Right form -->
+    <div class="flex items-center justify-center p-8">
+      <div class="w-full max-w-md">
+        <div class="flex items-center gap-2 mb-8"><div class="w-8 h-8 rounded-lg bg-indigo flex items-center justify-center"><span class="text-white font-bold text-sm">E</span></div><span class="font-serif font-bold text-xl">EduVerse</span></div>
+        <div id="auth-login">
+          <h2 class="font-serif text-2xl font-bold mb-1">Welcome back</h2>
+          <p class="text-gray-400 text-sm mb-8">Sign in to continue your learning journey</p>
+          <div class="flex gap-3 mb-6">
+            <button class="flex-1 flex items-center justify-center gap-2 bg-white/5 border border-white/10 rounded-xl py-3 text-sm hover:bg-white/10 transition-all"><i class="fab fa-google text-red-400"></i>Google</button>
+            <button class="flex-1 flex items-center justify-center gap-2 bg-white/5 border border-white/10 rounded-xl py-3 text-sm hover:bg-white/10 transition-all"><i class="fab fa-github"></i>GitHub</button>
+          </div>
+          <div class="flex items-center gap-3 mb-6"><div class="flex-1 h-px bg-white/10"></div><span class="text-gray-600 text-xs">or continue with email</span><div class="flex-1 h-px bg-white/10"></div></div>
+          <div class="space-y-4 mb-6">
+            <div><label class="text-xs text-gray-400 mb-1 block">Email address</label><input type="email" placeholder="aryan@example.com" class="w-full bg-navy-light border border-white/10 rounded-xl px-4 py-3 text-white text-sm" style="border-color:rgba(255,255,255,0.1)"/></div>
+            <div><div class="flex justify-between mb-1"><label class="text-xs text-gray-400">Password</label><span class="text-xs text-indigo-light cursor-pointer hover:underline">Forgot password?</span></div><input type="password" placeholder="••••••••" class="w-full bg-navy-light border border-white/10 rounded-xl px-4 py-3 text-white text-sm" style="border-color:rgba(255,255,255,0.1)"/></div>
+          </div>
+          <button onclick="navigate('dashboard')" class="btn-primary w-full py-3 rounded-xl text-base mb-4">Sign In</button>
+          <p class="text-center text-sm text-gray-500">Don't have an account? <span class="text-indigo-light cursor-pointer hover:underline" onclick="document.getElementById('auth-login').style.display='none';document.getElementById('auth-signup').style.display='block'">Sign up free</span></p>
+        </div>
+        <div id="auth-signup" style="display:none">
+          <h2 class="font-serif text-2xl font-bold mb-1">Create account</h2>
+          <p class="text-gray-400 text-sm mb-8">Join 150,000+ learners on EduVerse</p>
+          <div class="space-y-4 mb-6">
+            <div class="grid grid-cols-2 gap-3"><div><label class="text-xs text-gray-400 mb-1 block">First name</label><input type="text" placeholder="Aryan" class="w-full bg-navy-light border border-white/10 rounded-xl px-4 py-3 text-white text-sm"/></div><div><label class="text-xs text-gray-400 mb-1 block">Last name</label><input type="text" placeholder="Sharma" class="w-full bg-navy-light border border-white/10 rounded-xl px-4 py-3 text-white text-sm"/></div></div>
+            <div><label class="text-xs text-gray-400 mb-1 block">Email</label><input type="email" placeholder="aryan@example.com" class="w-full bg-navy-light border border-white/10 rounded-xl px-4 py-3 text-white text-sm"/></div>
+            <div>
+              <label class="text-xs text-gray-400 mb-1 block">Password</label>
+              <input type="password" id="signup-pass" placeholder="Create a strong password" class="w-full bg-navy-light border border-white/10 rounded-xl px-4 py-3 text-white text-sm" oninput="updateStrength(this.value)"/>
+              <div class="flex gap-1 mt-2"><div id="s1" class="h-1 flex-1 rounded bg-white/10"></div><div id="s2" class="h-1 flex-1 rounded bg-white/10"></div><div id="s3" class="h-1 flex-1 rounded bg-white/10"></div><div id="s4" class="h-1 flex-1 rounded bg-white/10"></div></div>
+              <p id="s-label" class="text-xs text-gray-600 mt-1">Password strength</p>
+            </div>
+          </div>
+          <button onclick="navigate('dashboard')" class="btn-primary w-full py-3 rounded-xl text-base mb-4">Create Account</button>
+          <p class="text-center text-sm text-gray-500">Already have an account? <span class="text-indigo-light cursor-pointer hover:underline" onclick="document.getElementById('auth-signup').style.display='none';document.getElementById('auth-login').style.display='block'">Sign in</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: PROFILE ─────────────────────────── -->
+<div id="page-profile" class="page">
+  <div class="max-w-3xl mx-auto px-4 py-8">
+    <h1 class="font-serif text-3xl font-bold mb-8">Profile Settings</h1>
+    <!-- Avatar -->
+    <div class="card p-6 mb-6">
+      <div class="flex items-center gap-5">
+        <div class="relative"><div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo to-purple-600 flex items-center justify-center text-2xl font-bold">AS</div><button class="absolute -bottom-1 -right-1 w-7 h-7 bg-indigo rounded-full flex items-center justify-center border-2 border-navy text-xs"><i class="fa fa-camera"></i></button></div>
+        <div><h3 class="font-semibold">Aryan Sharma</h3><p class="text-gray-400 text-sm">aryan.sharma@example.com</p><span class="badge-alpha text-xs mt-2 inline-block">Alpha Batch</span></div>
+      </div>
+    </div>
+    <!-- Personal Info -->
+    <div class="card p-6 mb-6">
+      <h3 class="font-semibold mb-5">Personal Information</h3>
+      <div class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4"><div><label class="text-xs text-gray-400 mb-1 block">First Name</label><input type="text" value="Aryan" class="w-full bg-navy border border-white/10 rounded-xl px-4 py-3 text-white text-sm"/></div><div><label class="text-xs text-gray-400 mb-1 block">Last Name</label><input type="text" value="Sharma" class="w-full bg-navy border border-white/10 rounded-xl px-4 py-3 text-white text-sm"/></div></div>
+        <div><label class="text-xs text-gray-400 mb-1 block">Email</label><input type="email" value="aryan.sharma@example.com" class="w-full bg-navy border border-white/10 rounded-xl px-4 py-3 text-white text-sm"/></div>
+        <div><label class="text-xs text-gray-400 mb-1 block">Phone</label><input type="tel" value="+91 98765 43210" class="w-full bg-navy border border-white/10 rounded-xl px-4 py-3 text-white text-sm"/></div>
+        <div><label class="text-xs text-gray-400 mb-1 block">City</label><input type="text" value="Mumbai, Maharashtra" class="w-full bg-navy border border-white/10 rounded-xl px-4 py-3 text-white text-sm"/></div>
+        <button class="btn-primary px-6 py-2.5 rounded-xl text-sm">Save Changes</button>
+      </div>
+    </div>
+    <!-- Notifications -->
+    <div class="card p-6 mb-6">
+      <h3 class="font-semibold mb-5">Notification Preferences</h3>
+      <div class="space-y-4">
+        <div class="flex items-center justify-between"><div><div class="font-medium text-sm">Email Notifications</div><div class="text-gray-500 text-xs">Course updates, live sessions, assignments</div></div><div class="relative w-12 h-6 cursor-pointer" onclick="toggleSwitch(this)"><div class="w-12 h-6 bg-indigo rounded-full toggle-bg"></div><div class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-all toggle-thumb" style="left:26px"></div></div></div>
+        <div class="flex items-center justify-between"><div><div class="font-medium text-sm">SMS Notifications</div><div class="text-gray-500 text-xs">Live class reminders</div></div><div class="relative w-12 h-6 cursor-pointer" onclick="toggleSwitch(this)"><div class="w-12 h-6 bg-white/10 rounded-full toggle-bg"></div><div class="absolute top-0.5 left-0.5 w-5 h-5 bg-white/40 rounded-full shadow transition-all toggle-thumb"></div></div></div>
+        <div class="flex items-center justify-between"><div><div class="font-medium text-sm">Push Notifications</div><div class="text-gray-500 text-xs">Browser push notifications</div></div><div class="relative w-12 h-6 cursor-pointer" onclick="toggleSwitch(this)"><div class="w-12 h-6 bg-indigo rounded-full toggle-bg"></div><div class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-all toggle-thumb" style="left:26px"></div></div></div>
+      </div>
+    </div>
+    <!-- Connected Accounts -->
+    <div class="card p-6 mb-6">
+      <h3 class="font-semibold mb-5">Connected Accounts</h3>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between p-3 bg-navy rounded-xl"><div class="flex items-center gap-3"><i class="fab fa-google text-red-400 text-lg w-6"></i><span class="text-sm">Google — aryan@gmail.com</span></div><button class="text-xs text-red-400 hover:text-red-300 transition-all">Disconnect</button></div>
+        <div class="flex items-center justify-between p-3 bg-navy rounded-xl"><div class="flex items-center gap-3"><i class="fab fa-github text-gray-300 text-lg w-6"></i><span class="text-sm text-gray-500">GitHub — Not connected</span></div><button class="text-xs text-indigo-light hover:text-white transition-all">Connect</button></div>
+      </div>
+    </div>
+    <!-- Danger Zone -->
+    <div class="card p-6 border-red-500/30" style="border-color:rgba(239,68,68,0.3)">
+      <h3 class="font-semibold mb-2 text-red-400">Danger Zone</h3>
+      <p class="text-gray-500 text-sm mb-4">Permanently delete your account and all associated data. This action cannot be undone.</p>
+      <button class="bg-red-500/10 border border-red-500/50 text-red-400 px-5 py-2.5 rounded-xl text-sm hover:bg-red-500/20 transition-all">Delete Account</button>
+    </div>
+  </div>
+</div>
+</div><!-- end student panel -->
+
+<!-- ═══════════════════════════════════════════════════════════
+     ADMIN PANEL
+════════════════════════════════════════════════════════════ -->
+<div id="admin-panel" style="display:none">
+  <!-- Admin Sidebar -->
+  <div class="admin-sidebar" id="admin-sb">
+    <div class="p-5 border-b border-white/5">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-indigo flex items-center justify-center"><span class="text-white font-bold text-sm">E</span></div>
+        <span class="font-serif font-bold text-lg text-white">EduVerse <span class="text-gray-600 text-xs font-sans font-normal">Admin</span></span>
+      </div>
+    </div>
+    <div class="p-3 space-y-1 mt-2">
+      <div class="text-gray-600 text-xs px-3 py-1 uppercase tracking-widest font-semibold">Overview</div>
+      <div class="nav-item active" onclick="adminNav('a-dashboard',this)"><i class="fa fa-th-large w-4 text-xs"></i>Dashboard</div>
+      <div class="nav-item" onclick="adminNav('a-students',this)"><i class="fa fa-users w-4 text-xs"></i>All Students</div>
+      <div class="nav-item" onclick="adminNav('a-batches',this)"><i class="fa fa-layer-group w-4 text-xs"></i>Batch Management</div>
+      <div class="nav-item" onclick="adminNav('a-alpha',this)"><i class="fa fa-star w-4 text-xs text-yellow-400"></i>Alpha Batch</div>
+      <div class="text-gray-600 text-xs px-3 py-1 uppercase tracking-widest font-semibold mt-3">Live & Content</div>
+      <div class="nav-item" onclick="adminNav('a-livestream',this)"><i class="fa fa-broadcast-tower w-4 text-xs"></i>Livestream Mgmt</div>
+      <div class="nav-item" onclick="adminNav('a-studio',this)"><i class="fa fa-video w-4 text-xs text-red-400"></i><span class="flex items-center gap-2">Live Studio <span class="live-dot ml-1"></span></span></div>
+      <div class="nav-item" onclick="adminNav('a-courses-mgmt',this)"><i class="fa fa-book w-4 text-xs"></i>Course Management</div>
+      <div class="text-gray-600 text-xs px-3 py-1 uppercase tracking-widest font-semibold mt-3">Finance & Comms</div>
+      <div class="nav-item" onclick="adminNav('a-revenue',this)"><i class="fa fa-chart-line w-4 text-xs"></i>Revenue & Analytics</div>
+      <div class="nav-item" onclick="adminNav('a-notifications',this)"><i class="fa fa-bell w-4 text-xs"></i>Notifications</div>
+      <div class="nav-item" onclick="adminNav('a-settings',this)"><i class="fa fa-cog w-4 text-xs"></i>Settings</div>
+    </div>
+    <div class="mt-auto p-3">
+      <div class="nav-item"><i class="fa fa-shield-alt w-4 text-xs text-indigo-light"></i>Super Admin</div>
+      <div class="nav-item text-red-400 hover:bg-red-500/10" onclick="showPanel('student')"><i class="fa fa-arrow-left w-4 text-xs"></i>Back to Student</div>
+    </div>
+  </div>
+
+  <!-- Admin Content -->
+  <div class="admin-content" style="background:#0D1117;color:#fff;min-height:100vh">
+
+    <!-- ── ADMIN: DASHBOARD ─────────────────────────── -->
+    <div id="a-dashboard" class="admin-page active p-6">
+      <!-- Top stats -->
+      <div class="flex items-center justify-between mb-6">
+        <h1 class="font-serif text-2xl font-bold">Admin Dashboard</h1>
+        <div class="flex items-center gap-2 text-sm text-gray-400"><div class="live-dot"></div><span>3 sessions live now</span></div>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-4"><div class="text-gray-500 text-xs mb-1">Total Students</div><div class="text-2xl font-bold">18,450</div><div class="text-green-400 text-xs mt-1">↑ 12% this month</div></div>
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-4"><div class="text-gray-500 text-xs mb-1">Total Revenue</div><div class="text-2xl font-bold">₹4.8Cr</div><div class="text-green-400 text-xs mt-1">↑ 23% this month</div></div>
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-4"><div class="text-gray-500 text-xs mb-1">Active Courses</div><div class="text-2xl font-bold">48</div><div class="text-gray-500 text-xs mt-1">6 drafts pending</div></div>
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-4"><div class="text-gray-500 text-xs mb-1">Live Today</div><div class="text-2xl font-bold text-red-400">3</div><div class="flex items-center gap-1 text-xs mt-1 text-red-400"><div class="live-dot w-2 h-2"></div>Active now</div></div>
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-4"><div class="text-gray-500 text-xs mb-1">Pending Approvals</div><div class="text-2xl font-bold text-yellow-400">12</div><div class="text-yellow-400 text-xs mt-1">Needs attention</div></div>
+      </div>
+      <!-- Charts row -->
+      <div class="grid lg:grid-cols-3 gap-6 mb-8">
+        <!-- Revenue chart -->
+        <div class="lg:col-span-2 bg-charcoal-light border border-white/5 rounded-xl p-5">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="font-semibold">Revenue Overview</h3>
+            <div class="flex gap-2"><button class="px-3 py-1 rounded-lg bg-indigo text-white text-xs">7d</button><button class="px-3 py-1 rounded-lg bg-white/5 text-gray-400 text-xs hover:bg-white/10">30d</button><button class="px-3 py-1 rounded-lg bg-white/5 text-gray-400 text-xs hover:bg-white/10">90d</button></div>
+          </div>
+          <div class="flex items-end gap-2 h-32" id="rev-chart">
+            <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-indigo/60 rounded-t hover:bg-indigo transition-all cursor-pointer chart-bar" style="height:40%"></div><div class="text-gray-600 text-xs">Mon</div></div>
+            <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-indigo/60 rounded-t hover:bg-indigo transition-all cursor-pointer chart-bar" style="height:60%"></div><div class="text-gray-600 text-xs">Tue</div></div>
+            <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-indigo/60 rounded-t hover:bg-indigo transition-all cursor-pointer chart-bar" style="height:45%"></div><div class="text-gray-600 text-xs">Wed</div></div>
+            <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-indigo rounded-t hover:bg-indigo-dark transition-all cursor-pointer chart-bar" style="height:85%"></div><div class="text-gray-600 text-xs">Thu</div></div>
+            <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-indigo/60 rounded-t hover:bg-indigo transition-all cursor-pointer chart-bar" style="height:70%"></div><div class="text-gray-600 text-xs">Fri</div></div>
+            <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-gold/80 rounded-t hover:bg-gold transition-all cursor-pointer chart-bar" style="height:95%"></div><div class="text-gray-600 text-xs">Sat</div></div>
+            <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-gold/80 rounded-t hover:bg-gold transition-all cursor-pointer chart-bar" style="height:80%"></div><div class="text-gray-600 text-xs">Sun</div></div>
+          </div>
+        </div>
+        <!-- Enrollment donut -->
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-5">
+          <h3 class="font-semibold mb-4">Enrollment by Batch</h3>
+          <div class="flex justify-center mb-4">
+            <div class="relative w-32 h-32"><svg viewBox="0 0 36 36" class="w-32 h-32 -rotate-90"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#374151" stroke-width="3"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="#F59E0B" stroke-width="3" stroke-dasharray="35 65" stroke-dashoffset="0"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="#4F46E5" stroke-width="3" stroke-dasharray="30 70" stroke-dashoffset="-35"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="#8B5CF6" stroke-width="3" stroke-dasharray="20 80" stroke-dashoffset="-65"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="#22C55E" stroke-width="3" stroke-dasharray="15 85" stroke-dashoffset="-85"></circle></svg><div class="absolute inset-0 flex items-center justify-center"><div class="text-center"><div class="text-lg font-bold">4.2K</div><div class="text-xs text-gray-500">total</div></div></div></div>
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs"><div class="flex items-center gap-2"><div class="w-2.5 h-2.5 rounded-full bg-gold"></div>Alpha</div><span class="font-medium">1,470 (35%)</span></div>
+            <div class="flex items-center justify-between text-xs"><div class="flex items-center gap-2"><div class="w-2.5 h-2.5 rounded-full bg-indigo"></div>Beta</div><span class="font-medium">1,260 (30%)</span></div>
+            <div class="flex items-center justify-between text-xs"><div class="flex items-center gap-2"><div class="w-2.5 h-2.5 rounded-full bg-purple-600"></div>Pro</div><span class="font-medium">840 (20%)</span></div>
+            <div class="flex items-center justify-between text-xs"><div class="flex items-center gap-2"><div class="w-2.5 h-2.5 rounded-full bg-green-500"></div>Free</div><span class="font-medium">630 (15%)</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- Recent signups table + Quick actions -->
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-charcoal-light border border-white/5 rounded-xl p-5">
+          <div class="flex items-center justify-between mb-4"><h3 class="font-semibold">Recent Signups</h3><button class="text-xs text-indigo-light hover:underline">View All</button></div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead><tr class="text-gray-500 text-xs border-b border-white/5"><th class="text-left pb-3">Student</th><th class="text-left pb-3">Batch</th><th class="text-left pb-3">Date</th><th class="text-left pb-3">Status</th></tr></thead>
+              <tbody class="space-y-2" id="admin-recent-table"></tbody>
+            </table>
+          </div>
+        </div>
+        <!-- Quick Actions -->
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-5">
+          <h3 class="font-semibold mb-4">Quick Actions</h3>
+          <div class="space-y-2">
+            <button onclick="adminNav('a-courses-mgmt',null)" class="w-full flex items-center gap-3 p-3 bg-indigo/10 border border-indigo/20 rounded-xl hover:bg-indigo/20 transition-all text-sm text-left"><i class="fa fa-plus-circle text-indigo-light w-4"></i>Create Course</button>
+            <button onclick="adminNav('a-livestream',null)" class="w-full flex items-center gap-3 p-3 bg-red-500/10 border border-red-500/20 rounded-xl hover:bg-red-500/20 transition-all text-sm text-left"><i class="fa fa-calendar-plus text-red-400 w-4"></i>Schedule Live Class</button>
+            <button onclick="adminNav('a-batches',null)" class="w-full flex items-center gap-3 p-3 bg-gold/10 border border-gold/20 rounded-xl hover:bg-gold/20 transition-all text-sm text-left"><i class="fa fa-layer-group text-gold w-4"></i>Add Batch</button>
+            <button class="w-full flex items-center gap-3 p-3 bg-green-500/10 border border-green-500/20 rounded-xl hover:bg-green-500/20 transition-all text-sm text-left"><i class="fa fa-download text-green-400 w-4"></i>Export Data</button>
+            <!-- Active live sessions -->
+            <div class="mt-4 p-3 bg-red-500/10 border border-red-500/20 rounded-xl">
+              <div class="flex items-center gap-2 mb-2"><div class="live-dot"></div><span class="text-xs text-red-400 font-semibold">ACTIVE SESSIONS</span></div>
+              <div class="text-xs text-gray-400 mb-2">React Hooks — Alpha Batch (94 viewers)</div>
+              <button class="w-full bg-red-500/20 border border-red-500/30 text-red-400 py-1.5 rounded-lg text-xs hover:bg-red-500/30 transition-all">End Session</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ADMIN: ALL STUDENTS ─────────────────────────── -->
+    <div id="a-students" class="admin-page p-6">
+      <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+        <h1 class="font-serif text-2xl font-bold">All Students</h1>
+        <div class="flex gap-2"><button class="flex items-center gap-2 bg-green-500/10 border border-green-500/30 text-green-400 px-4 py-2 rounded-xl text-sm hover:bg-green-500/20 transition-all"><i class="fa fa-file-csv"></i>Export CSV</button><button class="flex items-center gap-2 bg-indigo/20 border border-indigo/30 text-indigo-light px-4 py-2 rounded-xl text-sm hover:bg-indigo/30 transition-all"><i class="fa fa-file-excel"></i>Export Excel</button></div>
+      </div>
+      <!-- Filters -->
+      <div class="flex gap-3 mb-5 flex-wrap">
+        <div class="relative"><input type="text" placeholder="Search name, email, phone..." class="bg-charcoal-light border border-white/10 rounded-xl px-4 py-2.5 text-sm pl-9 text-white w-64" style="color:#fff"/><i class="fa fa-search absolute left-3 top-3 text-gray-500 text-sm"></i></div>
+        <select class="bg-charcoal-light border border-white/10 rounded-xl px-3 py-2.5 text-sm text-gray-300"><option>All Batches</option><option>Alpha</option><option>Beta</option><option>Pro</option><option>Free</option></select>
+        <select class="bg-charcoal-light border border-white/10 rounded-xl px-3 py-2.5 text-sm text-gray-300"><option>Payment Status</option><option>Paid</option><option>Pending</option><option>Failed</option></select>
+        <input type="date" class="bg-charcoal-light border border-white/10 rounded-xl px-3 py-2.5 text-sm text-gray-300"/>
+      </div>
+      <!-- Table -->
+      <div class="bg-charcoal-light border border-white/5 rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead><tr class="text-gray-500 text-xs border-b border-white/5 bg-black/20"><th class="text-left px-4 py-3"><input type="checkbox" class="accent-indigo"/></th><th class="text-left px-4 py-3">Student</th><th class="text-left px-4 py-3 hide-mobile">Email / Phone</th><th class="text-left px-4 py-3 hide-mobile">Signup Date</th><th class="text-left px-4 py-3">Batch</th><th class="text-left px-4 py-3 hide-mobile">Courses</th><th class="text-left px-4 py-3">Payment</th><th class="text-left px-4 py-3 hide-mobile">Last Active</th><th class="text-left px-4 py-3">Actions</th></tr></thead>
+            <tbody id="students-table"></tbody>
+          </table>
+        </div>
+        <div class="flex items-center justify-between px-4 py-3 border-t border-white/5">
+          <span class="text-gray-500 text-xs">Showing 1-10 of 18,450 students</span>
+          <div class="flex gap-2">
+            <button class="w-8 h-8 rounded-lg bg-white/5 text-gray-400 text-xs hover:bg-white/10 transition-all">‹</button>
+            <button class="w-8 h-8 rounded-lg bg-indigo text-white text-xs">1</button>
+            <button class="w-8 h-8 rounded-lg bg-white/5 text-gray-400 text-xs hover:bg-white/10 transition-all">2</button>
+            <button class="w-8 h-8 rounded-lg bg-white/5 text-gray-400 text-xs hover:bg-white/10 transition-all">3</button>
+            <button class="w-8 h-8 rounded-lg bg-white/5 text-gray-400 text-xs hover:bg-white/10 transition-all">›</button>
+          </div>
+        </div>
+      </div>
+      <!-- Student Detail Drawer (hidden by default) -->
+      <div id="student-drawer" class="fixed inset-y-0 right-0 w-full md:w-96 bg-charcoal z-60 border-l border-white/10 overflow-y-auto transform translate-x-full transition-transform duration-300" style="z-index:200">
+        <div class="p-5">
+          <div class="flex items-center justify-between mb-5"><h3 class="font-semibold">Student Profile</h3><button onclick="closeDrawer()" class="text-gray-500 hover:text-white"><i class="fa fa-times"></i></button></div>
+          <div class="flex items-center gap-4 mb-6"><div class="w-16 h-16 rounded-2xl bg-indigo/30 flex items-center justify-center text-xl font-bold">AS</div><div><div class="font-semibold">Aryan Sharma</div><div class="text-gray-400 text-sm">aryan@example.com</div><div class="badge-alpha text-xs mt-1">Alpha Batch</div></div></div>
+          <div class="grid grid-cols-2 gap-3 mb-5 text-xs">
+            <div class="bg-navy p-3 rounded-xl"><div class="text-gray-500 mb-1">Phone</div><div>+91 98765 43210</div></div>
+            <div class="bg-navy p-3 rounded-xl"><div class="text-gray-500 mb-1">City</div><div>Mumbai</div></div>
+            <div class="bg-navy p-3 rounded-xl"><div class="text-gray-500 mb-1">Signup</div><div>Jan 15, 2026</div></div>
+            <div class="bg-navy p-3 rounded-xl"><div class="text-gray-500 mb-1">Last Login</div><div>1 hour ago</div></div>
+          </div>
+          <h4 class="font-medium text-sm mb-3">Enrolled Courses</h4>
+          <div class="space-y-2 mb-5">
+            <div class="bg-navy p-3 rounded-xl flex items-center justify-between text-xs"><span>Full Stack Dev</span><div class="flex items-center gap-2"><div class="bg-white/10 rounded h-1.5 w-16"><div class="bg-indigo h-1.5 rounded" style="width:68%"></div></div><span class="text-indigo-light">68%</span></div></div>
+            <div class="bg-navy p-3 rounded-xl flex items-center justify-between text-xs"><span>Data Science</span><div class="flex items-center gap-2"><div class="bg-white/10 rounded h-1.5 w-16"><div class="bg-indigo h-1.5 rounded" style="width:34%"></div></div><span class="text-indigo-light">34%</span></div></div>
+          </div>
+          <h4 class="font-medium text-sm mb-3">Payment History</h4>
+          <div class="space-y-2 mb-5 text-xs">
+            <div class="bg-navy p-3 rounded-xl flex justify-between items-center"><div><div class="font-medium">Full Stack — Alpha</div><div class="text-gray-500">Jan 15 • UPI</div></div><div class="text-right"><div class="font-semibold">₹24,999</div><span class="text-green-400">Paid</span></div></div>
+            <div class="bg-navy p-3 rounded-xl flex justify-between items-center"><div><div class="font-medium">Data Science — Beta</div><div class="text-gray-500">Feb 2 • Card</div></div><div class="text-right"><div class="font-semibold">₹12,999</div><span class="text-green-400">Paid</span></div></div>
+          </div>
+          <div class="flex gap-2 flex-wrap">
+            <button class="flex-1 btn-primary py-2 rounded-xl text-xs">Send Message</button>
+            <button class="flex-1 bg-yellow-500/20 border border-yellow-500/30 text-yellow-400 py-2 rounded-xl text-xs hover:bg-yellow-500/30 transition-all">Change Batch</button>
+            <button class="w-full bg-red-500/10 border border-red-500/30 text-red-400 py-2 rounded-xl text-xs hover:bg-red-500/20 transition-all mt-1">Revoke Access</button>
+          </div>
+          <div class="mt-4"><label class="text-xs text-gray-500 mb-1 block">Admin Notes</label><textarea class="w-full bg-navy border border-white/10 rounded-xl p-3 text-xs text-white resize-none" rows="3" placeholder="Add private notes..."></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ADMIN: BATCH MANAGEMENT ─────────────────────────── -->
+    <div id="a-batches" class="admin-page p-6">
+      <div class="flex items-center justify-between mb-6"><h1 class="font-serif text-2xl font-bold">Batch Management</h1><button class="btn-primary px-5 py-2.5 rounded-xl text-sm"><i class="fa fa-plus mr-2"></i>Create New Batch</button></div>
+      <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        <div class="bg-charcoal-light border border-yellow-500/30 rounded-xl p-5 hover:border-yellow-500/60 transition-all">
+          <div class="flex items-center justify-between mb-3"><span class="badge-alpha text-sm px-4 py-1">Alpha</span><div class="flex items-center gap-1.5 text-green-400 text-xs"><div class="w-2 h-2 rounded-full bg-green-400"></div>Active</div></div>
+          <div class="text-3xl font-black text-gold mb-1">120<span class="text-gray-500 text-lg font-normal">/150</span></div>
+          <div class="text-gray-500 text-sm mb-4">Enrolled / Total Seats</div>
+          <div class="bg-white/10 rounded-full h-2 mb-4"><div class="bg-gold h-2 rounded-full" style="width:80%"></div></div>
+          <div class="space-y-1 text-xs text-gray-400 mb-4"><div class="flex justify-between"><span>Price</span><span class="text-white font-medium">₹24,999</span></div><div class="flex justify-between"><span>Duration</span><span class="text-white font-medium">6 Months</span></div><div class="flex justify-between"><span>Start Date</span><span class="text-white font-medium">May 1, 2026</span></div></div>
+          <div class="flex gap-2"><button onclick="adminNav('a-alpha',null)" class="flex-1 btn-primary py-2 rounded-xl text-xs">View Students</button><button class="w-9 h-9 bg-white/5 rounded-xl flex items-center justify-center text-gray-400 hover:text-white text-sm"><i class="fa fa-edit"></i></button></div>
+        </div>
+        <div class="bg-charcoal-light border border-indigo/30 rounded-xl p-5 hover:border-indigo/60 transition-all">
+          <div class="flex items-center justify-between mb-3"><span class="badge-beta text-sm px-4 py-1">Beta</span><div class="flex items-center gap-1.5 text-green-400 text-xs"><div class="w-2 h-2 rounded-full bg-green-400"></div>Active</div></div>
+          <div class="text-3xl font-black text-indigo-light mb-1">86<span class="text-gray-500 text-lg font-normal">/120</span></div>
+          <div class="text-gray-500 text-sm mb-4">Enrolled / Total Seats</div>
+          <div class="bg-white/10 rounded-full h-2 mb-4"><div class="bg-indigo h-2 rounded-full" style="width:72%"></div></div>
+          <div class="space-y-1 text-xs text-gray-400 mb-4"><div class="flex justify-between"><span>Price</span><span class="text-white font-medium">₹12,999</span></div><div class="flex justify-between"><span>Duration</span><span class="text-white font-medium">4 Months</span></div><div class="flex justify-between"><span>Start Date</span><span class="text-white font-medium">May 15, 2026</span></div></div>
+          <div class="flex gap-2"><button class="flex-1 btn-primary py-2 rounded-xl text-xs">View Students</button><button class="w-9 h-9 bg-white/5 rounded-xl flex items-center justify-center text-gray-400 hover:text-white text-sm"><i class="fa fa-edit"></i></button></div>
+        </div>
+        <div class="bg-charcoal-light border border-purple-600/30 rounded-xl p-5 hover:border-purple-600/60 transition-all">
+          <div class="flex items-center justify-between mb-3"><span class="badge-pro text-sm px-4 py-1">Pro</span><div class="flex items-center gap-1.5 text-green-400 text-xs"><div class="w-2 h-2 rounded-full bg-green-400"></div>Active</div></div>
+          <div class="text-3xl font-black text-purple-400 mb-1">45<span class="text-gray-500 text-lg font-normal">/60</span></div>
+          <div class="text-gray-500 text-sm mb-4">Enrolled / Total Seats</div>
+          <div class="bg-white/10 rounded-full h-2 mb-4"><div class="bg-purple-600 h-2 rounded-full" style="width:75%"></div></div>
+          <div class="space-y-1 text-xs text-gray-400 mb-4"><div class="flex justify-between"><span>Price</span><span class="text-white font-medium">₹49,999</span></div><div class="flex justify-between"><span>Duration</span><span class="text-white font-medium">12 Months</span></div><div class="flex justify-between"><span>Start Date</span><span class="text-white font-medium">Jun 1, 2026</span></div></div>
+          <div class="flex gap-2"><button class="flex-1 btn-primary py-2 rounded-xl text-xs">View Students</button><button class="w-9 h-9 bg-white/5 rounded-xl flex items-center justify-center text-gray-400 hover:text-white text-sm"><i class="fa fa-edit"></i></button></div>
+        </div>
+        <div class="bg-charcoal-light border border-green-500/30 rounded-xl p-5 hover:border-green-500/60 transition-all">
+          <div class="flex items-center justify-between mb-3"><span class="badge-free text-sm px-4 py-1">Free</span><div class="flex items-center gap-1.5 text-green-400 text-xs"><div class="w-2 h-2 rounded-full bg-green-400"></div>Always Open</div></div>
+          <div class="text-3xl font-black text-green-400 mb-1">630<span class="text-gray-500 text-lg font-normal">/∞</span></div>
+          <div class="text-gray-500 text-sm mb-4">Enrolled / Unlimited</div>
+          <div class="bg-white/10 rounded-full h-2 mb-4"><div class="bg-green-500 h-2 rounded-full" style="width:100%"></div></div>
+          <div class="space-y-1 text-xs text-gray-400 mb-4"><div class="flex justify-between"><span>Price</span><span class="text-green-400 font-medium">Free</span></div><div class="flex justify-between"><span>Access</span><span class="text-white font-medium">Forever</span></div><div class="flex justify-between"><span>Courses</span><span class="text-white font-medium">12 courses</span></div></div>
+          <div class="flex gap-2"><button class="flex-1 btn-primary py-2 rounded-xl text-xs">View Students</button><button class="w-9 h-9 bg-white/5 rounded-xl flex items-center justify-center text-gray-400 hover:text-white text-sm"><i class="fa fa-edit"></i></button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ADMIN: ALPHA BATCH DETAIL ─────────────────────────── -->
+    <div id="a-alpha" class="admin-page p-6">
+      <div class="bg-gradient-to-r from-yellow-600 to-amber-500 rounded-2xl p-6 mb-6">
+        <div class="flex items-center justify-between flex-wrap gap-4">
+          <div><div class="text-yellow-900 text-sm font-semibold mb-1 uppercase tracking-wide">★ Alpha Batch 2026</div><h1 class="text-3xl font-black text-yellow-950 mb-2">Alpha Batch</h1><div class="flex gap-4 text-yellow-900 text-sm"><span><i class="fa fa-users mr-1"></i>120/150 enrolled</span><span><i class="fa fa-rupee-sign mr-1"></i>₹29.9L revenue</span><span><i class="fa fa-calendar mr-1"></i>May 1 — Oct 31, 2026</span></div></div>
+          <div class="flex gap-2"><button class="flex items-center gap-2 bg-yellow-950/20 border border-yellow-950/30 text-yellow-900 px-4 py-2 rounded-xl text-sm hover:bg-yellow-950/30 transition-all"><i class="fa fa-download"></i>Export Roster</button><button class="flex items-center gap-2 bg-yellow-950/20 border border-yellow-950/30 text-yellow-900 px-4 py-2 rounded-xl text-sm"><i class="fa fa-paper-plane"></i>Bulk Message</button></div>
+        </div>
+      </div>
+      <div class="flex gap-3 mb-5 flex-wrap">
+        <div class="relative"><input type="text" placeholder="Search students..." class="bg-charcoal-light border border-white/10 rounded-xl px-4 py-2.5 text-sm pl-9 text-white w-56" style="color:#fff"/><i class="fa fa-search absolute left-3 top-3 text-gray-500 text-sm"></i></div>
+        <select class="bg-charcoal-light border border-white/10 rounded-xl px-3 py-2.5 text-sm text-gray-300"><option>Payment Status</option><option>Paid</option><option>Pending</option><option>Failed</option></select>
+      </div>
+      <div class="bg-charcoal-light border border-white/5 rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead><tr class="text-gray-500 text-xs border-b border-white/5 bg-black/20"><th class="text-left px-4 py-3"><input type="checkbox" class="accent-indigo"/></th><th class="text-left px-4 py-3">Student</th><th class="text-left px-4 py-3">Email</th><th class="text-left px-4 py-3 hide-mobile">Phone</th><th class="text-left px-4 py-3 hide-mobile">Enrolled</th><th class="text-left px-4 py-3 hide-mobile">Amount</th><th class="text-left px-4 py-3 hide-mobile">Method</th><th class="text-left px-4 py-3">Payment</th><th class="text-left px-4 py-3 hide-mobile">Progress</th><th class="text-left px-4 py-3 hide-mobile">Last Login</th><th class="text-left px-4 py-3">Actions</th></tr></thead>
+            <tbody id="alpha-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ADMIN: LIVESTREAM MANAGEMENT ─────────────────────────── -->
+    <div id="a-livestream" class="admin-page p-6">
+      <h1 class="font-serif text-2xl font-bold mb-6">Livestream Management</h1>
+      <!-- Go Live CTA -->
+      <div class="bg-gradient-to-r from-red-600/20 to-red-900/20 border border-red-500/30 rounded-2xl p-6 mb-8 flex items-center justify-between flex-wrap gap-4">
+        <div><div class="flex items-center gap-2 mb-1"><div class="live-dot"></div><span class="text-red-400 font-semibold">Ready to broadcast?</span></div><h2 class="text-xl font-bold">Go Live Now</h2><p class="text-gray-400 text-sm mt-1">Start an instant live session for any batch</p></div>
+        <button onclick="adminNav('a-studio',null)" class="bg-red-500 hover:bg-red-600 text-white px-8 py-3 rounded-xl font-bold text-base transition-all flex items-center gap-3"><i class="fa fa-broadcast-tower"></i>Go Live</button>
+      </div>
+      <!-- Schedule + Upcoming split -->
+      <div class="grid lg:grid-cols-2 gap-6 mb-8">
+        <!-- Schedule form -->
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-5">
+          <h3 class="font-semibold mb-4">Schedule a Session</h3>
+          <div class="space-y-3">
+            <div><label class="text-xs text-gray-500 mb-1 block">Session Title</label><input type="text" placeholder="React Hooks Deep Dive" class="w-full bg-navy border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white"/></div>
+            <div><label class="text-xs text-gray-500 mb-1 block">Subject</label><input type="text" placeholder="Web Development" class="w-full bg-navy border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white"/></div>
+            <div><label class="text-xs text-gray-500 mb-1 block">Batches (select multiple)</label><div class="flex gap-2 flex-wrap"><label class="flex items-center gap-1.5 text-xs cursor-pointer"><input type="checkbox" class="accent-indigo"/><span class="badge-alpha">Alpha</span></label><label class="flex items-center gap-1.5 text-xs cursor-pointer"><input type="checkbox" class="accent-indigo" checked/><span class="badge-beta">Beta</span></label><label class="flex items-center gap-1.5 text-xs cursor-pointer"><input type="checkbox" class="accent-indigo"/><span class="badge-pro">Pro</span></label><label class="flex items-center gap-1.5 text-xs cursor-pointer"><input type="checkbox" class="accent-indigo"/><span class="badge-free">Free</span></label></div></div>
+            <div class="grid grid-cols-2 gap-3"><div><label class="text-xs text-gray-500 mb-1 block">Date</label><input type="date" class="w-full bg-navy border border-white/10 rounded-xl px-4 py-2.5 text-sm text-gray-300"/></div><div><label class="text-xs text-gray-500 mb-1 block">Start Time</label><input type="time" class="w-full bg-navy border border-white/10 rounded-xl px-4 py-2.5 text-sm text-gray-300"/></div></div>
+            <div><label class="text-xs text-gray-500 mb-1 block">Duration</label><select class="w-full bg-navy border border-white/10 rounded-xl px-4 py-2.5 text-sm text-gray-300"><option>1 hour</option><option>1.5 hours</option><option>2 hours</option></select></div>
+            <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="accent-indigo" checked/><span class="text-gray-300">Auto-notify enrolled students</span></label>
+            <button class="btn-primary w-full py-2.5 rounded-xl text-sm">Schedule Session</button>
+          </div>
+        </div>
+        <!-- Upcoming sessions -->
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-5">
+          <h3 class="font-semibold mb-4">Upcoming Sessions</h3>
+          <div class="space-y-3">
+            <div class="bg-navy p-4 rounded-xl border border-white/5"><div class="flex items-start justify-between mb-2"><div><div class="font-medium text-sm">React Hooks Deep Dive</div><div class="flex gap-1.5 mt-1"><span class="badge-alpha">Alpha</span><span class="badge-beta">Beta</span></div></div><div class="text-right text-xs text-gray-500"><div>Apr 15</div><div>10:00 AM</div></div></div><div class="flex items-center justify-between text-xs text-gray-500"><span><i class="fa fa-users mr-1"></i>206 registered</span><div class="flex gap-2"><button class="text-indigo-light hover:underline">Edit</button><button class="text-red-400 hover:underline">Cancel</button><button class="bg-green-500/20 text-green-400 px-3 py-1 rounded-lg hover:bg-green-500/30 transition-all">Start</button></div></div></div>
+            <div class="bg-navy p-4 rounded-xl border border-white/5"><div class="flex items-start justify-between mb-2"><div><div class="font-medium text-sm">System Design Patterns</div><div class="flex gap-1.5 mt-1"><span class="badge-alpha">Alpha</span></div></div><div class="text-right text-xs text-gray-500"><div>Apr 17</div><div>6:00 PM</div></div></div><div class="flex items-center justify-between text-xs text-gray-500"><span><i class="fa fa-users mr-1"></i>118 registered</span><div class="flex gap-2"><button class="text-indigo-light hover:underline">Edit</button><button class="text-red-400 hover:underline">Cancel</button><button class="bg-green-500/20 text-green-400 px-3 py-1 rounded-lg hover:bg-green-500/30 transition-all">Start</button></div></div></div>
+          </div>
+          <h3 class="font-semibold mt-5 mb-3">Past Sessions</h3>
+          <div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr class="text-gray-500 border-b border-white/5"><th class="text-left pb-2">Session</th><th class="text-left pb-2">Date</th><th class="text-left pb-2">Viewers</th><th class="text-left pb-2">Recording</th></tr></thead><tbody><tr class="border-b border-white/5"><td class="py-2">Node.js APIs</td><td class="py-2">Apr 10</td><td class="py-2">243</td><td class="py-2"><span class="text-green-400">Available</span></td></tr><tr class="border-b border-white/5"><td class="py-2">React State Mgmt</td><td class="py-2">Apr 8</td><td class="py-2">189</td><td class="py-2"><span class="text-yellow-400">Processing</span></td></tr><tr><td class="py-2">CSS Grid & Flex</td><td class="py-2">Apr 5</td><td class="py-2">156</td><td class="py-2"><span class="text-green-400">Available</span></td></tr></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ADMIN: LIVE STUDIO ─────────────────────────── -->
+    <div id="a-studio" class="admin-page" style="background:#060D1A;min-height:100vh;padding:16px">
+      <!-- Stream stats bar -->
+      <div class="flex items-center gap-4 mb-4 flex-wrap">
+        <div class="flex items-center gap-2"><div class="live-dot"></div><span class="text-red-400 font-bold">LIVE</span></div>
+        <div class="flex items-center gap-4 text-sm text-gray-400">
+          <span><i class="fa fa-eye mr-1"></i><span class="text-white font-medium">94</span> Viewers</span>
+          <span><i class="fa fa-clock mr-1"></i><span class="text-white font-medium">00:34:12</span> Duration</span>
+          <span><i class="fa fa-wifi mr-1 text-green-400"></i><span class="text-green-400">Excellent</span> Connection</span>
+        </div>
+        <button class="ml-auto bg-red-500 hover:bg-red-600 text-white px-5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2"><i class="fa fa-stop-circle"></i>End Stream</button>
+      </div>
+      <div class="flex gap-3" style="height:calc(100vh - 100px)">
+        <!-- Main preview -->
+        <div class="flex-1 flex flex-col">
+          <div class="relative flex-1 rounded-xl overflow-hidden flex items-center justify-center" style="background:#0a0a1a">
+            <div class="text-center"><div class="w-24 h-24 bg-green-500/20 border-2 border-green-500 rounded-full flex items-center justify-center mx-auto mb-3"><i class="fa fa-video text-green-400 text-3xl"></i></div><p class="text-gray-400">Your Camera Feed</p><p class="text-xs text-green-400 mt-1">● Broadcasting Live</p></div>
+            <!-- Controls overlay -->
+            <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80">
+              <div class="flex items-center gap-3 flex-wrap">
+                <button class="flex items-center gap-2 bg-green-500 text-white px-4 py-2 rounded-xl text-sm font-semibold"><i class="fa fa-broadcast-tower"></i>Live</button>
+                <button class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-white/20 transition-all" title="Mute Mic"><i class="fa fa-microphone text-white text-sm"></i></button>
+                <button class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-white/20 transition-all" title="Stop Camera"><i class="fa fa-video text-white text-sm"></i></button>
+                <button class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-white/20 transition-all" title="Share Screen"><i class="fa fa-desktop text-white text-sm"></i></button>
+                <button class="w-10 h-10 bg-red-500/30 border border-red-500/50 rounded-xl flex items-center justify-center hover:bg-red-500/40 transition-all" title="Record"><i class="fa fa-circle text-red-400 text-sm"></i></button>
+                <select class="bg-black/50 text-white text-xs border border-white/20 rounded-lg px-2 py-1.5 ml-auto"><option>1080p HD</option><option>720p</option></select>
+                <button class="flex items-center gap-2 bg-indigo/30 border border-indigo/50 text-indigo-light px-3 py-2 rounded-xl text-xs hover:bg-indigo/40 transition-all"><i class="fa fa-user-plus"></i>Invite Co-host</button>
+              </div>
+            </div>
+          </div>
+          <!-- Bottom tools -->
+          <div class="flex gap-3 mt-3">
+            <div class="flex-1 bg-charcoal-light border border-white/10 rounded-xl p-3">
+              <div class="flex items-center gap-2 mb-2"><i class="fa fa-poll text-indigo-light text-sm"></i><span class="text-sm font-medium">Create Live Poll</span></div>
+              <input type="text" placeholder="Poll question..." class="w-full bg-navy border border-white/10 rounded-lg px-3 py-2 text-xs text-white mb-2"/>
+              <div class="flex gap-2"><input type="text" placeholder="Option A" class="flex-1 bg-navy border border-white/10 rounded-lg px-2 py-1.5 text-xs text-white"/><input type="text" placeholder="Option B" class="flex-1 bg-navy border border-white/10 rounded-lg px-2 py-1.5 text-xs text-white"/></div>
+              <button class="btn-primary w-full py-1.5 rounded-lg text-xs mt-2">Launch Poll</button>
+            </div>
+            <div class="flex-1 bg-charcoal-light border border-white/10 rounded-xl p-3">
+              <div class="flex items-center gap-2 mb-2"><i class="fa fa-bullhorn text-gold text-sm"></i><span class="text-sm font-medium">Announcement Banner</span></div>
+              <input type="text" placeholder="Important announcement..." class="w-full bg-navy border border-white/10 rounded-lg px-3 py-2 text-xs text-white mb-2"/>
+              <button class="btn-gold w-full py-1.5 rounded-lg text-xs">Send to All Viewers</button>
+            </div>
+          </div>
+        </div>
+        <!-- Right panel -->
+        <div class="w-72 flex flex-col bg-charcoal-light border border-white/10 rounded-xl overflow-hidden">
+          <div class="flex border-b border-white/10 shrink-0"><button class="flex-1 py-2.5 text-xs font-medium text-indigo-light border-b-2 border-indigo">Chat</button><button class="flex-1 py-2.5 text-xs font-medium text-gray-500">Q&A <span class="bg-red-500 text-white text-xs px-1 py-0.5 rounded-full ml-0.5">4</span></button><button class="flex-1 py-2.5 text-xs font-medium text-gray-500">People</button></div>
+          <div class="flex-1 overflow-y-auto p-3 space-y-2">
+            <div class="flex gap-2"><div class="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center text-xs shrink-0">P</div><div class="flex-1"><div class="flex items-center gap-1"><span class="text-blue-400 text-xs font-medium">Priya</span><span class="badge-alpha text-xs" style="font-size:8px;padding:1px 4px">Alpha</span></div><p class="text-gray-300 text-xs mt-0.5">This useMemo trick is brilliant!</p><div class="flex gap-1 mt-1"><button class="text-gray-600 text-xs hover:text-red-400">🗑️</button><button class="text-gray-600 text-xs hover:text-indigo-light">📌 Pin</button></div></div></div>
+            <div class="flex gap-2"><div class="w-6 h-6 rounded-full bg-green-600 flex items-center justify-center text-xs shrink-0">R</div><div class="flex-1"><div class="flex items-center gap-1"><span class="text-green-400 text-xs font-medium">Rahul</span><span class="badge-beta text-xs" style="font-size:8px;padding:1px 4px">Beta</span></div><p class="text-gray-300 text-xs mt-0.5">Can you share the code?</p><div class="flex gap-1 mt-1"><button class="text-gray-600 text-xs hover:text-red-400">🗑️</button><button class="text-gray-600 text-xs hover:text-indigo-light">📌 Pin</button></div></div></div>
+          </div>
+          <div class="p-3 border-t border-white/10 shrink-0">
+            <div class="flex gap-2"><input type="text" placeholder="Message as instructor..." class="flex-1 bg-navy border border-white/10 rounded-lg px-3 py-2 text-xs text-white"/><button class="btn-primary px-3 py-2 rounded-lg text-xs"><i class="fa fa-paper-plane"></i></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ADMIN: COURSE MANAGEMENT ─────────────────────────── -->
+    <div id="a-courses-mgmt" class="admin-page p-6">
+      <div class="flex items-center justify-between mb-6"><h1 class="font-serif text-2xl font-bold">Course Management</h1><button class="btn-primary px-5 py-2.5 rounded-xl text-sm"><i class="fa fa-plus mr-2"></i>Create New Course</button></div>
+      <div class="bg-charcoal-light border border-white/5 rounded-xl overflow-hidden mb-6">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead><tr class="text-gray-500 text-xs border-b border-white/5 bg-black/20"><th class="text-left px-4 py-3">Course</th><th class="text-left px-4 py-3 hide-mobile">Batch</th><th class="text-left px-4 py-3 hide-mobile">Enrolled</th><th class="text-left px-4 py-3 hide-mobile">Rating</th><th class="text-left px-4 py-3 hide-mobile">Revenue</th><th class="text-left px-4 py-3">Status</th><th class="text-left px-4 py-3">Actions</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-white/5 hover:bg-white/2 transition-all"><td class="px-4 py-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-indigo/30 flex items-center justify-center text-indigo-light shrink-0"><i class="fa fa-code text-sm"></i></div><div><div class="font-medium text-sm">Full Stack Development</div><div class="text-gray-500 text-xs">John Doe</div></div></div></td><td class="px-4 py-3 hide-mobile"><span class="badge-alpha">Alpha</span></td><td class="px-4 py-3 hide-mobile text-sm">18,450</td><td class="px-4 py-3 hide-mobile"><div class="flex items-center gap-1 text-sm"><i class="fa fa-star text-gold text-xs"></i>4.9</div></td><td class="px-4 py-3 hide-mobile text-sm">₹9.2Cr</td><td class="px-4 py-3"><span class="text-xs font-medium px-2 py-1 rounded-full bg-green-500/20 text-green-400">Published</span></td><td class="px-4 py-3"><div class="flex gap-2"><button class="text-indigo-light text-xs hover:underline">Edit</button><button class="text-gray-500 text-xs hover:text-white">Analytics</button></div></td></tr>
+              <tr class="border-b border-white/5 hover:bg-white/2 transition-all"><td class="px-4 py-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center text-green-400 shrink-0"><i class="fa fa-chart-bar text-sm"></i></div><div><div class="font-medium text-sm">Data Science Bootcamp</div><div class="text-gray-500 text-xs">Anjali Mehta</div></div></div></td><td class="px-4 py-3 hide-mobile"><span class="badge-beta">Beta</span></td><td class="px-4 py-3 hide-mobile text-sm">6,234</td><td class="px-4 py-3 hide-mobile"><div class="flex items-center gap-1 text-sm"><i class="fa fa-star text-gold text-xs"></i>4.8</div></td><td class="px-4 py-3 hide-mobile text-sm">₹3.1Cr</td><td class="px-4 py-3"><span class="text-xs font-medium px-2 py-1 rounded-full bg-green-500/20 text-green-400">Published</span></td><td class="px-4 py-3"><div class="flex gap-2"><button class="text-indigo-light text-xs hover:underline">Edit</button><button class="text-gray-500 text-xs hover:text-white">Analytics</button></div></td></tr>
+              <tr class="hover:bg-white/2 transition-all"><td class="px-4 py-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-pink-500/20 flex items-center justify-center text-pink-400 shrink-0"><i class="fa fa-paint-brush text-sm"></i></div><div><div class="font-medium text-sm">Advanced UI/UX Design</div><div class="text-gray-500 text-xs">Rahul Verma</div></div></div></td><td class="px-4 py-3 hide-mobile"><span class="badge-pro">Pro</span></td><td class="px-4 py-3 hide-mobile text-sm">3,120</td><td class="px-4 py-3 hide-mobile"><div class="flex items-center gap-1 text-sm"><i class="fa fa-star text-gold text-xs"></i>4.7</div></td><td class="px-4 py-3 hide-mobile text-sm">₹1.8Cr</td><td class="px-4 py-3"><span class="text-xs font-medium px-2 py-1 rounded-full bg-yellow-500/20 text-yellow-400">Draft</span></td><td class="px-4 py-3"><div class="flex gap-2"><button class="text-indigo-light text-xs hover:underline">Edit</button><button class="text-gray-500 text-xs hover:text-white">Publish</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Multi-step wizard preview -->
+      <div class="bg-charcoal-light border border-white/5 rounded-xl p-5">
+        <h3 class="font-semibold mb-4">Course Creation Wizard</h3>
+        <div class="flex items-center mb-6 overflow-x-auto gap-0">
+          <div class="flex flex-col items-center shrink-0"><div class="w-8 h-8 rounded-full bg-indigo flex items-center justify-center text-sm font-bold">1</div><div class="text-xs text-indigo-light mt-1">Basic Info</div></div>
+          <div class="flex-1 h-px bg-indigo min-w-8"></div>
+          <div class="flex flex-col items-center shrink-0"><div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-sm text-gray-500 font-bold">2</div><div class="text-xs text-gray-600 mt-1">Curriculum</div></div>
+          <div class="flex-1 h-px bg-white/10 min-w-8"></div>
+          <div class="flex flex-col items-center shrink-0"><div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-sm text-gray-500 font-bold">3</div><div class="text-xs text-gray-600 mt-1">Pricing</div></div>
+          <div class="flex-1 h-px bg-white/10 min-w-8"></div>
+          <div class="flex flex-col items-center shrink-0"><div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-sm text-gray-500 font-bold">4</div><div class="text-xs text-gray-600 mt-1">Media</div></div>
+          <div class="flex-1 h-px bg-white/10 min-w-8"></div>
+          <div class="flex flex-col items-center shrink-0"><div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-sm text-gray-500 font-bold">5</div><div class="text-xs text-gray-600 mt-1">Publish</div></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label class="text-xs text-gray-500 mb-1 block">Course Title</label><input type="text" placeholder="e.g. Complete Python Bootcamp" class="w-full bg-navy border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white"/></div>
+          <div><label class="text-xs text-gray-500 mb-1 block">Category</label><select class="w-full bg-navy border border-white/10 rounded-xl px-4 py-2.5 text-sm text-gray-300"><option>Web Development</option><option>Data Science</option><option>Design</option></select></div>
+          <div><label class="text-xs text-gray-500 mb-1 block">Instructor</label><input type="text" placeholder="Instructor name" class="w-full bg-navy border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white"/></div>
+          <div><label class="text-xs text-gray-500 mb-1 block">Level</label><select class="w-full bg-navy border border-white/10 rounded-xl px-4 py-2.5 text-sm text-gray-300"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+        </div>
+        <div class="flex gap-3 mt-5"><button class="btn-ghost px-5 py-2 rounded-xl text-sm">Cancel</button><button class="btn-primary px-5 py-2 rounded-xl text-sm ml-auto">Next: Curriculum →</button></div>
+      </div>
+    </div>
+
+    <!-- ── ADMIN: REVENUE ─────────────────────────── -->
+    <div id="a-revenue" class="admin-page p-6">
+      <div class="flex items-center justify-between mb-6"><h1 class="font-serif text-2xl font-bold">Revenue & Analytics</h1><button class="flex items-center gap-2 bg-green-500/10 border border-green-500/30 text-green-400 px-4 py-2.5 rounded-xl text-sm hover:bg-green-500/20 transition-all"><i class="fa fa-download"></i>Export Full Report</button></div>
+      <!-- Revenue cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-5"><div class="text-gray-500 text-xs mb-1">Today</div><div class="text-2xl font-bold text-white">₹1.4L</div><div class="text-green-400 text-xs mt-1">↑ 18% vs yesterday</div></div>
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-5"><div class="text-gray-500 text-xs mb-1">This Month</div><div class="text-2xl font-bold text-white">₹32.6L</div><div class="text-green-400 text-xs mt-1">↑ 23% vs last month</div></div>
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-5"><div class="text-gray-500 text-xs mb-1">This Year</div><div class="text-2xl font-bold text-white">₹2.8Cr</div><div class="text-green-400 text-xs mt-1">↑ 67% vs last year</div></div>
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-5"><div class="text-gray-500 text-xs mb-1">Total Revenue</div><div class="text-2xl font-bold text-gold">₹4.8Cr</div><div class="text-gray-500 text-xs mt-1">All time</div></div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-6 mb-6">
+        <!-- Revenue line chart -->
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-5">
+          <h3 class="font-semibold mb-4">Revenue Trend (30 Days)</h3>
+          <div class="flex items-end gap-1 h-36">
+            <div class="flex-1 flex flex-col items-center"><div class="w-full rounded-t bg-indigo/50 hover:bg-indigo transition-all chart-bar" style="height:45%"></div></div>
+            <div class="flex-1 flex flex-col items-center"><div class="w-full rounded-t bg-indigo/50 hover:bg-indigo transition-all chart-bar" style="height:60%"></div></div>
+            <div class="flex-1 flex flex-col items-center"><div class="w-full rounded-t bg-indigo/50 hover:bg-indigo transition-all chart-bar" style="height:40%"></div></div>
+            <div class="flex-1 flex flex-col items-center"><div class="w-full rounded-t bg-indigo/50 hover:bg-indigo transition-all chart-bar" style="height:75%"></div></div>
+            <div class="flex-1 flex flex-col items-center"><div class="w-full rounded-t bg-indigo/50 hover:bg-indigo transition-all chart-bar" style="height:55%"></div></div>
+            <div class="flex-1 flex flex-col items-center"><div class="w-full rounded-t bg-gold/70 hover:bg-gold transition-all chart-bar" style="height:90%"></div></div>
+            <div class="flex-1 flex flex-col items-center"><div class="w-full rounded-t bg-gold/70 hover:bg-gold transition-all chart-bar" style="height:85%"></div></div>
+            <div class="flex-1 flex flex-col items-center"><div class="w-full rounded-t bg-indigo/50 hover:bg-indigo transition-all chart-bar" style="height:70%"></div></div>
+            <div class="flex-1 flex flex-col items-center"><div class="w-full rounded-t bg-indigo/50 hover:bg-indigo transition-all chart-bar" style="height:50%"></div></div>
+            <div class="flex-1 flex flex-col items-center"><div class="w-full rounded-t bg-indigo/50 hover:bg-indigo transition-all chart-bar" style="height:65%"></div></div>
+          </div>
+          <div class="flex justify-between text-xs text-gray-600 mt-2"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></div>
+        </div>
+        <!-- Top courses -->
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-5">
+          <h3 class="font-semibold mb-4">Top Earning Courses</h3>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-indigo/20 flex items-center justify-center text-xs text-indigo-light font-bold shrink-0">1</div><div class="flex-1"><div class="font-medium text-sm">Full Stack Development</div><div class="text-xs text-gray-500">18,450 students</div></div><div class="text-sm font-bold text-gold">₹9.2Cr</div></div>
+            <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-indigo/20 flex items-center justify-center text-xs text-indigo-light font-bold shrink-0">2</div><div class="flex-1"><div class="font-medium text-sm">Data Science Bootcamp</div><div class="text-xs text-gray-500">6,234 students</div></div><div class="text-sm font-bold text-gold">₹3.1Cr</div></div>
+            <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-indigo/20 flex items-center justify-center text-xs text-indigo-light font-bold shrink-0">3</div><div class="flex-1"><div class="font-medium text-sm">Advanced UI/UX Design</div><div class="text-xs text-gray-500">3,120 students</div></div><div class="text-sm font-bold text-gold">₹1.8Cr</div></div>
+          </div>
+          <h4 class="font-medium text-sm mt-5 mb-3 text-red-400"><i class="fa fa-exclamation-triangle mr-2"></i>Failed/Pending Payments</h4>
+          <div class="space-y-2">
+            <div class="bg-red-500/10 border border-red-500/20 rounded-xl p-3 flex items-center justify-between"><div class="text-xs"><div class="font-medium">Vikram Singh — ₹24,999</div><div class="text-gray-500">Alpha Batch • Failed</div></div><button class="text-xs text-red-400 hover:text-red-300 transition-all">Retry</button></div>
+            <div class="bg-yellow-500/10 border border-yellow-500/20 rounded-xl p-3 flex items-center justify-between"><div class="text-xs"><div class="font-medium">Meera Nair — ₹12,999</div><div class="text-gray-500">Beta Batch • Pending</div></div><button class="text-xs text-yellow-400 hover:text-yellow-300 transition-all">Follow up</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ADMIN: NOTIFICATIONS ─────────────────────────── -->
+    <div id="a-notifications" class="admin-page p-6">
+      <h1 class="font-serif text-2xl font-bold mb-6">Notifications & Communication</h1>
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- Compose -->
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-5">
+          <h3 class="font-semibold mb-4">Compose Announcement</h3>
+          <div class="space-y-4">
+            <div><label class="text-xs text-gray-500 mb-1 block">Send To</label><select class="w-full bg-navy border border-white/10 rounded-xl px-4 py-2.5 text-sm text-gray-300"><option>All Students (18,450)</option><option>Alpha Batch (120)</option><option>Beta Batch (86)</option><option>Pro Batch (45)</option><option>Free Batch (630)</option></select></div>
+            <div><label class="text-xs text-gray-500 mb-2 block">Channels</label><div class="flex gap-4"><label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="accent-indigo" checked/> Email</label><label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="accent-indigo"/> SMS</label><label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="accent-indigo" checked/> Push</label></div></div>
+            <div><label class="text-xs text-gray-500 mb-1 block">Subject</label><input type="text" placeholder="Announcement subject..." class="w-full bg-navy border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white"/></div>
+            <div><label class="text-xs text-gray-500 mb-1 block">Message</label><textarea class="w-full bg-navy border border-white/10 rounded-xl px-4 py-3 text-sm text-white resize-none" rows="5" placeholder="Write your announcement here..."></textarea></div>
+            <div class="flex gap-3"><button class="btn-ghost flex-1 py-2.5 rounded-xl text-sm">Preview</button><button class="btn-primary flex-1 py-2.5 rounded-xl text-sm">Send Now</button></div>
+          </div>
+        </div>
+        <!-- Sent History -->
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-5">
+          <h3 class="font-semibold mb-4">Sent History</h3>
+          <div class="space-y-3">
+            <div class="bg-navy p-4 rounded-xl border border-white/5"><div class="flex items-start justify-between mb-1"><div class="font-medium text-sm">New Alpha Batch Starting Soon!</div><div class="text-xs text-gray-500">Apr 10</div></div><div class="text-xs text-gray-500 mb-2">All Students • Email + Push</div><div class="flex items-center gap-4 text-xs"><span class="text-green-400"><i class="fa fa-envelope-open mr-1"></i>68% open rate</span><span class="text-gray-500">18,450 recipients</span></div></div>
+            <div class="bg-navy p-4 rounded-xl border border-white/5"><div class="flex items-start justify-between mb-1"><div class="font-medium text-sm">Live Session Reminder — React Hooks</div><div class="text-xs text-gray-500">Apr 8</div></div><div class="text-xs text-gray-500 mb-2">Alpha Batch • SMS + Push</div><div class="flex items-center gap-4 text-xs"><span class="text-green-400"><i class="fa fa-envelope-open mr-1"></i>94% open rate</span><span class="text-gray-500">120 recipients</span></div></div>
+            <div class="bg-navy p-4 rounded-xl border border-white/5"><div class="flex items-start justify-between mb-1"><div class="font-medium text-sm">Course Completion — Congratulations!</div><div class="text-xs text-gray-500">Apr 5</div></div><div class="text-xs text-gray-500 mb-2">Individual • Email</div><div class="flex items-center gap-4 text-xs"><span class="text-green-400"><i class="fa fa-envelope-open mr-1"></i>100% open rate</span><span class="text-gray-500">1 recipient</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ADMIN: SETTINGS ─────────────────────────── -->
+    <div id="a-settings" class="admin-page p-6">
+      <h1 class="font-serif text-2xl font-bold mb-6">Platform Settings</h1>
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- Platform -->
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-5">
+          <h3 class="font-semibold mb-4">General Settings</h3>
+          <div class="space-y-4">
+            <div><label class="text-xs text-gray-500 mb-1 block">Platform Name</label><input type="text" value="EduVerse" class="w-full bg-navy border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white"/></div>
+            <div><label class="text-xs text-gray-500 mb-1 block">Logo</label><div class="bg-navy border border-dashed border-white/20 rounded-xl p-6 text-center text-gray-500 text-sm cursor-pointer hover:border-indigo/40 transition-all"><i class="fa fa-cloud-upload-alt text-2xl mb-2 block"></i>Click to upload logo</div></div>
+            <div class="grid grid-cols-2 gap-3"><div><label class="text-xs text-gray-500 mb-1 block">Timezone</label><select class="w-full bg-navy border border-white/10 rounded-xl px-3 py-2.5 text-sm text-gray-300"><option>Asia/Kolkata (IST)</option><option>UTC</option></select></div><div><label class="text-xs text-gray-500 mb-1 block">Currency</label><select class="w-full bg-navy border border-white/10 rounded-xl px-3 py-2.5 text-sm text-gray-300"><option>INR (₹)</option><option>USD ($)</option></select></div></div>
+            <button class="btn-primary px-5 py-2.5 rounded-xl text-sm">Save Settings</button>
+          </div>
+        </div>
+        <!-- Payment -->
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-5">
+          <h3 class="font-semibold mb-4">Payment Gateway</h3>
+          <div class="flex gap-3 mb-4"><button class="flex-1 bg-indigo/20 border border-indigo/40 text-indigo-light px-3 py-2 rounded-xl text-sm font-medium">Razorpay</button><button class="flex-1 bg-white/5 border border-white/10 text-gray-400 px-3 py-2 rounded-xl text-sm hover:bg-white/10 transition-all">Stripe</button><button class="flex-1 bg-white/5 border border-white/10 text-gray-400 px-3 py-2 rounded-xl text-sm hover:bg-white/10 transition-all">PayPal</button></div>
+          <div class="space-y-3"><div><label class="text-xs text-gray-500 mb-1 block">API Key</label><input type="password" value="rzp_live_••••••••••••••••" class="w-full bg-navy border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white"/></div><div><label class="text-xs text-gray-500 mb-1 block">Secret Key</label><input type="password" value="••••••••••••••••••••••" class="w-full bg-navy border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white"/></div></div>
+          <h3 class="font-semibold mt-5 mb-4">Livestream Provider</h3>
+          <div class="flex gap-3 mb-4"><button class="flex-1 bg-indigo/20 border border-indigo/40 text-indigo-light px-3 py-2 rounded-xl text-sm font-medium">Agora</button><button class="flex-1 bg-white/5 border border-white/10 text-gray-400 px-3 py-2 rounded-xl text-sm hover:bg-white/10 transition-all">Zoom</button><button class="flex-1 bg-white/5 border border-white/10 text-gray-400 px-3 py-2 rounded-xl text-sm hover:bg-white/10 transition-all">Daily.co</button></div>
+          <div><label class="text-xs text-gray-500 mb-1 block">App ID</label><input type="password" value="agora_••••••••••••••••" class="w-full bg-navy border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white mb-3"/></div>
+          <button class="btn-primary px-5 py-2.5 rounded-xl text-sm">Save Configuration</button>
+        </div>
+        <!-- Admin Users -->
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-5">
+          <div class="flex items-center justify-between mb-4"><h3 class="font-semibold">Admin Users</h3><button class="btn-primary px-3 py-1.5 rounded-lg text-xs"><i class="fa fa-plus mr-1"></i>Add Admin</button></div>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3 p-3 bg-navy rounded-xl"><div class="w-9 h-9 rounded-xl bg-indigo/30 flex items-center justify-center font-bold text-sm">JD</div><div class="flex-1"><div class="font-medium text-sm">John Doe</div><div class="text-gray-500 text-xs">john@eduverse.io</div></div><span class="text-xs px-2 py-1 bg-red-500/20 text-red-400 rounded-full">Super Admin</span></div>
+            <div class="flex items-center gap-3 p-3 bg-navy rounded-xl"><div class="w-9 h-9 rounded-xl bg-gold/20 flex items-center justify-center font-bold text-sm text-gold">AM</div><div class="flex-1"><div class="font-medium text-sm">Anjali Mehta</div><div class="text-gray-500 text-xs">anjali@eduverse.io</div></div><span class="text-xs px-2 py-1 bg-indigo/20 text-indigo-light rounded-full">Teacher</span></div>
+            <div class="flex items-center gap-3 p-3 bg-navy rounded-xl"><div class="w-9 h-9 rounded-xl bg-green-600/20 flex items-center justify-center font-bold text-sm text-green-400">RV</div><div class="flex-1"><div class="font-medium text-sm">Rahul Verma</div><div class="text-gray-500 text-xs">rahul@eduverse.io</div></div><span class="text-xs px-2 py-1 bg-green-500/20 text-green-400 rounded-full">Moderator</span></div>
+          </div>
+        </div>
+        <!-- Audit log -->
+        <div class="bg-charcoal-light border border-white/5 rounded-xl p-5">
+          <h3 class="font-semibold mb-4">Audit Log</h3>
+          <div class="space-y-2 text-xs">
+            <div class="flex gap-3 p-2 bg-navy rounded-lg"><span class="text-gray-600 shrink-0">Apr 10, 14:32</span><span class="text-indigo-light shrink-0">John Doe</span><span class="text-gray-400">Created new course: Python Advanced</span></div>
+            <div class="flex gap-3 p-2 bg-navy rounded-lg"><span class="text-gray-600 shrink-0">Apr 10, 13:15</span><span class="text-indigo-light shrink-0">Anjali Mehta</span><span class="text-gray-400">Scheduled live session: Node.js APIs</span></div>
+            <div class="flex gap-3 p-2 bg-navy rounded-lg"><span class="text-gray-600 shrink-0">Apr 9, 09:22</span><span class="text-indigo-light shrink-0">Rahul Verma</span><span class="text-gray-400">Deleted message in Alpha Batch chat</span></div>
+            <div class="flex gap-3 p-2 bg-navy rounded-lg"><span class="text-gray-600 shrink-0">Apr 9, 08:01</span><span class="text-indigo-light shrink-0">John Doe</span><span class="text-gray-400">Changed payment gateway to Razorpay</span></div>
+            <div class="flex gap-3 p-2 bg-navy rounded-lg"><span class="text-gray-600 shrink-0">Apr 8, 20:45</span><span class="text-indigo-light shrink-0">System</span><span class="text-gray-400">Batch Alpha enrollment reached 120/150</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end admin-content -->
+</div><!-- end admin-panel -->
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+const courses = [
+  {title:'Full Stack Development with React & Node.js',instructor:'John Doe',badge:'alpha',cat:'Web Dev',stars:4.9,reviews:2847,duration:'42.5h',students:18450,price:4999,original:14999,icon:'fa-code',color:'indigo'},
+  {title:'Data Science & Machine Learning Bootcamp',instructor:'Anjali Mehta',badge:'beta',cat:'Data Science',stars:4.8,reviews:1934,duration:'38h',students:6234,price:3999,original:9999,icon:'fa-chart-bar',color:'green'},
+  {title:'Advanced UI/UX Design Masterclass',instructor:'Rahul Verma',badge:'pro',cat:'Design',stars:4.7,reviews:1456,duration:'28h',students:3120,price:5999,original:12999,icon:'fa-paint-brush',color:'pink'},
+  {title:'JavaScript: The Complete Guide 2026',instructor:'Sarah Khan',badge:'free',cat:'Web Dev',stars:4.9,reviews:5621,duration:'52h',students:45600,price:0,original:7999,icon:'fa-js',color:'yellow'},
+];
+
+const adminStudents = [
+  {name:'Aryan Sharma',email:'aryan@example.com',phone:'+91 98765 43210',date:'Jan 15',batch:'alpha',courses:3,status:'paid',lastActive:'1h ago'},
+  {name:'Priya Patel',email:'priya@example.com',phone:'+91 87654 32109',date:'Jan 18',batch:'beta',courses:2,status:'paid',lastActive:'3h ago'},
+  {name:'Rahul Kumar',email:'rahul@example.com',phone:'+91 76543 21098',date:'Jan 20',batch:'alpha',courses:4,status:'pending',lastActive:'1d ago'},
+  {name:'Sneha Iyer',email:'sneha@example.com',phone:'+91 65432 10987',date:'Feb 1',batch:'pro',courses:2,status:'paid',lastActive:'2h ago'},
+  {name:'Karan Mehta',email:'karan@example.com',phone:'+91 54321 09876',date:'Feb 5',batch:'free',courses:1,status:'paid',lastActive:'5h ago'},
+  {name:'Meera Nair',email:'meera@example.com',phone:'+91 43210 98765',date:'Feb 8',batch:'beta',courses:2,status:'failed',lastActive:'3d ago'},
+];
+
+const alphaStudents = [
+  {name:'Aryan Sharma',email:'aryan@ex.com',phone:'+91 987 654 3210',enrolled:'Jan 15',amount:'₹24,999',method:'UPI',status:'paid',progress:68,lastLogin:'1h ago'},
+  {name:'Priya Patel',email:'priya@ex.com',phone:'+91 876 543 2109',enrolled:'Jan 18',amount:'₹24,999',method:'Card',status:'paid',progress:45,lastLogin:'3h ago'},
+  {name:'Rahul Kumar',email:'rahul@ex.com',phone:'+91 765 432 1098',enrolled:'Jan 20',amount:'₹24,999',method:'NetBanking',status:'pending',progress:22,lastLogin:'1d ago'},
+  {name:'Anjali Singh',email:'anjali@ex.com',phone:'+91 654 321 0987',enrolled:'Jan 22',amount:'₹24,999',method:'UPI',status:'paid',progress:91,lastLogin:'30m ago'},
+];
+
+const recentSignups = [
+  {name:'Vikram Singh',email:'vikram@ex.com',batch:'alpha',date:'Today',status:'paid'},
+  {name:'Pooja Gupta',email:'pooja@ex.com',batch:'beta',date:'Today',status:'pending'},
+  {name:'Aditya Roy',email:'aditya@ex.com',batch:'free',date:'Yesterday',status:'paid'},
+  {name:'Nisha Sharma',email:'nisha@ex.com',batch:'pro',date:'Yesterday',status:'paid'},
+];
+
+const curriculum = [
+  {title:'Section 1: Getting Started',lessons:[{name:'Welcome to the course',dur:'3:45',locked:false},{name:'Setting up your environment',dur:'12:20',locked:false},{name:'Your first React component',dur:'18:30',locked:false}]},
+  {title:'Section 2: React Fundamentals',lessons:[{name:'JSX in depth',dur:'22:15',locked:false},{name:'Props and State',dur:'28:40',locked:true},{name:'Hooks — useState & useEffect',dur:'35:10',locked:true},{name:'Context API',dur:'19:55',locked:true}]},
+  {title:'Section 3: Advanced React Patterns',lessons:[{name:'Custom Hooks',dur:'24:30',locked:true},{name:'Render Props',dur:'18:45',locked:true},{name:'Higher Order Components',dur:'22:10',locked:true}]},
+];
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+function navigate(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + id);
+  if(target) { target.classList.add('active'); window.scrollTo(0, 0); }
+}
+
+function adminNav(id, el) {
+  document.querySelectorAll('.admin-page').forEach(p => p.classList.remove('active'));
+  const t = document.getElementById(id);
+  if(t) t.classList.add('active');
+  if(el) { document.querySelectorAll('.admin-sidebar .nav-item').forEach(i => i.classList.remove('active')); el.classList.add('active'); }
+  window.scrollTo(0, 0);
+}
+
+function showPanel(panel) {
+  const sp = document.getElementById('student-panel');
+  const ap = document.getElementById('admin-panel');
+  const ss = document.getElementById('sw-student');
+  const sa = document.getElementById('sw-admin');
+  if(panel === 'student') {
+    sp.style.display = 'block'; ap.style.display = 'none';
+    ss.className = 'btn-primary px-3 py-1.5 rounded-lg text-xs';
+    sa.className = 'px-3 py-1.5 rounded-lg text-xs bg-charcoal text-gray-300 border border-gray-700 hover:bg-indigo hover:text-white transition-all';
+  } else {
+    sp.style.display = 'none'; ap.style.display = 'block';
+    sa.className = 'btn-primary px-3 py-1.5 rounded-lg text-xs';
+    ss.className = 'px-3 py-1.5 rounded-lg text-xs bg-navy text-gray-300 border border-navy-mid hover:bg-indigo hover:text-white transition-all';
+  }
+  window.scrollTo(0,0);
+}
+
+function switchTab(el, group) {
+  const parent = el.closest('div');
+  parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ══════════════════════════════════════════
+// RENDER FUNCTIONS
+// ══════════════════════════════════════════
+function badgeHtml(b) {
+  const map = {alpha:'<span class="badge-alpha">Alpha</span>',beta:'<span class="badge-beta">Beta</span>',pro:'<span class="badge-pro">Pro</span>',free:'<span class="badge-free">Free</span>'};
+  return map[b] || '';
+}
+
+function statusBadge(s) {
+  const map = {paid:'<span class="text-xs px-2 py-0.5 rounded-full bg-green-500/20 text-green-400 font-medium">Paid</span>',pending:'<span class="text-xs px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-400 font-medium">Pending</span>',failed:'<span class="text-xs px-2 py-0.5 rounded-full bg-red-500/20 text-red-400 font-medium">Failed</span>'};
+  return map[s] || '';
+}
+
+function renderCourseCard(c) {
+  const colorMap = {indigo:'from-indigo/30 to-purple-600/20',green:'from-green-600/20 to-teal-600/20',pink:'from-pink-600/20 to-red-600/20',yellow:'from-yellow-600/20 to-orange-600/20'};
+  return `<div class="card p-0 overflow-hidden cursor-pointer" onclick="navigate('course-detail')">
+    <div class="h-36 bg-gradient-to-br ${colorMap[c.color]||'from-indigo/30 to-purple-600/20'} flex items-center justify-center relative">
+      <i class="fa ${c.icon} text-5xl opacity-30"></i>
+      <div class="absolute top-3 left-3">${badgeHtml(c.badge)}</div>
+      <button class="absolute top-3 right-3 w-8 h-8 glass rounded-full flex items-center justify-center text-gray-400 hover:text-red-400 transition-all border border-white/10"><i class="fa fa-heart text-xs"></i></button>
+    </div>
+    <div class="p-4">
+      <div class="text-xs px-2 py-0.5 rounded-full bg-indigo/20 text-indigo-light inline-block mb-2">${c.cat}</div>
+      <div class="font-medium text-sm mb-2 leading-snug h-10 overflow-hidden">${c.title}</div>
+      <div class="text-gray-500 text-xs mb-2">${c.instructor}</div>
+      <div class="flex items-center gap-1 mb-1">
+        <span class="font-bold text-sm text-gold">${c.stars}</span>
+        <div class="flex">${'<i class="fa fa-star star text-xs"></i>'.repeat(5)}</div>
+        <span class="text-gray-600 text-xs">(${c.reviews.toLocaleString()})</span>
+      </div>
+      <div class="text-gray-500 text-xs mb-3"><i class="fa fa-clock mr-1"></i>${c.duration} • <i class="fa fa-users mr-1"></i>${c.students.toLocaleString()}</div>
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-base">${c.price === 0 ? '<span class="text-green-400">Free</span>' : '₹'+c.price.toLocaleString()}</span>
+          ${c.price > 0 ? `<span class="text-gray-600 line-through text-xs">₹${c.original.toLocaleString()}</span>` : ''}
+        </div>
+        <button class="btn-primary px-3 py-1.5 rounded-xl text-xs">Enroll</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderCurriculum() {
+  const container = document.getElementById('curriculum-accordion');
+  if(!container) return;
+  container.innerHTML = curriculum.map((sec, si) => `
+    <div class="border border-white/10 rounded-xl overflow-hidden">
+      <div class="accordion-header bg-navy-light p-4 flex items-center justify-between" onclick="this.nextElementSibling.classList.toggle('open')">
+        <div>
+          <div class="font-medium">${sec.title}</div>
+          <div class="text-gray-500 text-xs mt-0.5">${sec.lessons.length} lessons</div>
+        </div>
+        <i class="fa fa-chevron-down text-gray-500 text-sm transition-transform"></i>
+      </div>
+      <div class="accordion-body ${si === 0 ? 'open' : ''}">
+        ${sec.lessons.map(l => `
+          <div class="flex items-center gap-3 p-3 border-t border-white/5 hover:bg-white/2 transition-all">
+            <i class="fa ${l.locked ? 'fa-lock text-gray-600' : 'fa-play-circle text-indigo-light'} text-sm w-4 shrink-0"></i>
+            <span class="flex-1 text-sm ${l.locked ? 'text-gray-500' : 'text-gray-300 cursor-pointer hover:text-white'}">${l.name}</span>
+            <span class="text-gray-600 text-xs">${l.dur}</span>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function renderAdminTables() {
+  // Recent signups
+  const rTable = document.getElementById('admin-recent-table');
+  if(rTable) rTable.innerHTML = recentSignups.map(s => `
+    <tr class="border-b border-white/5 hover:bg-white/2 transition-all cursor-pointer">
+      <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-7 h-7 rounded-full bg-indigo/30 flex items-center justify-center text-xs font-bold">${s.name[0]}</div><div><div class="font-medium text-xs">${s.name}</div><div class="text-gray-600 text-xs">${s.email}</div></div></div></td>
+      <td class="px-4 py-3">${badgeHtml(s.batch)}</td>
+      <td class="px-4 py-3 text-xs text-gray-400">${s.date}</td>
+      <td class="px-4 py-3">${statusBadge(s.status)}</td>
+    </tr>`).join('');
+
+  // All students
+  const sTable = document.getElementById('students-table');
+  if(sTable) sTable.innerHTML = adminStudents.map(s => `
+    <tr class="border-b border-white/5 hover:bg-white/2 transition-all cursor-pointer" onclick="openDrawer()">
+      <td class="px-4 py-3"><input type="checkbox" class="accent-indigo"/></td>
+      <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-indigo/30 flex items-center justify-center text-xs font-bold shrink-0">${s.name[0]}</div><div><div class="font-medium text-xs">${s.name}</div></div></div></td>
+      <td class="px-4 py-3 hide-mobile"><div class="text-xs text-gray-400">${s.email}</div><div class="text-xs text-gray-600">${s.phone}</div></td>
+      <td class="px-4 py-3 hide-mobile text-xs text-gray-400">${s.date}</td>
+      <td class="px-4 py-3">${badgeHtml(s.batch)}</td>
+      <td class="px-4 py-3 hide-mobile text-xs text-gray-400">${s.courses}</td>
+      <td class="px-4 py-3">${statusBadge(s.status)}</td>
+      <td class="px-4 py-3 hide-mobile text-xs text-gray-500">${s.lastActive}</td>
+      <td class="px-4 py-3"><div class="flex gap-2"><button class="text-indigo-light text-xs hover:underline">View</button><button class="text-gray-500 text-xs hover:text-white">Edit</button></div></td>
+    </tr>`).join('');
+
+  // Alpha batch table
+  const aTable = document.getElementById('alpha-table');
+  if(aTable) aTable.innerHTML = alphaStudents.map(s => `
+    <tr class="border-b border-white/5 hover:bg-white/2 transition-all">
+      <td class="px-4 py-3"><input type="checkbox" class="accent-indigo"/></td>
+      <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-yellow-600/30 flex items-center justify-center text-xs font-bold text-yellow-400 shrink-0">${s.name[0]}</div><div class="font-medium text-xs">${s.name}</div></div></td>
+      <td class="px-4 py-3 text-xs text-gray-400">${s.email}</td>
+      <td class="px-4 py-3 hide-mobile text-xs text-gray-400">${s.phone}</td>
+      <td class="px-4 py-3 hide-mobile text-xs text-gray-400">${s.enrolled}</td>
+      <td class="px-4 py-3 hide-mobile text-xs font-medium">${s.amount}</td>
+      <td class="px-4 py-3 hide-mobile text-xs text-gray-400">${s.method}</td>
+      <td class="px-4 py-3">${statusBadge(s.status)}</td>
+      <td class="px-4 py-3 hide-mobile"><div class="flex items-center gap-2"><div class="bg-white/10 rounded h-1.5 w-16"><div class="bg-gold h-1.5 rounded" style="width:${s.progress}%"></div></div><span class="text-xs text-gray-400">${s.progress}%</span></div></td>
+      <td class="px-4 py-3 hide-mobile text-xs text-gray-500">${s.lastLogin}</td>
+      <td class="px-4 py-3"><button class="text-indigo-light text-xs hover:underline" onclick="openDrawer()">View</button></td>
+    </tr>`).join('');
+}
+
+function openDrawer() {
+  document.getElementById('student-drawer').style.transform = 'translateX(0)';
+}
+function closeDrawer() {
+  document.getElementById('student-drawer').style.transform = 'translateX(100%)';
+}
+
+// ══════════════════════════════════════════
+// PASSWORD STRENGTH
+// ══════════════════════════════════════════
+function updateStrength(val) {
+  const bars = [document.getElementById('s1'),document.getElementById('s2'),document.getElementById('s3'),document.getElementById('s4')];
+  const label = document.getElementById('s-label');
+  bars.forEach(b => { b.style.background = 'rgba(255,255,255,0.1)'; });
+  let strength = 0;
+  if(val.length >= 6) strength++;
+  if(val.length >= 10) strength++;
+  if(/[A-Z]/.test(val) && /[0-9]/.test(val)) strength++;
+  if(/[^A-Za-z0-9]/.test(val)) strength++;
+  const colors = ['#EF4444','#F59E0B','#3B82F6','#22C55E'];
+  const labels = ['Too weak','Fair','Strong','Very strong'];
+  for(let i=0;i<strength;i++) bars[i].style.background = colors[strength-1];
+  if(label) label.textContent = strength > 0 ? labels[strength-1] : 'Password strength';
+  if(label) label.style.color = strength > 0 ? colors[strength-1] : '#4B5563';
+}
+
+// ══════════════════════════════════════════
+// TOGGLE SWITCHES
+// ══════════════════════════════════════════
+function toggleSwitch(el) {
+  const bg = el.querySelector('.toggle-bg');
+  const thumb = el.querySelector('.toggle-thumb');
+  const isOn = thumb.style.left === '26px';
+  if(isOn) {
+    bg.style.background = 'rgba(255,255,255,0.1)';
+    thumb.style.left = '2px';
+    thumb.style.background = 'rgba(255,255,255,0.4)';
+  } else {
+    bg.style.background = '#4F46E5';
+    thumb.style.left = '26px';
+    thumb.style.background = '#fff';
+  }
+}
+
+// ══════════════════════════════════════════
+// COUNTDOWN TIMERS
+// ══════════════════════════════════════════
+function startCountdown(el, seconds) {
+  function update() {
+    const h = Math.floor(seconds/3600).toString().padStart(2,'0');
+    const m = Math.floor((seconds%3600)/60).toString().padStart(2,'0');
+    const s = (seconds%60).toString().padStart(2,'0');
+    if(el) el.textContent = `${h}:${m}:${s}`;
+    if(seconds > 0) { seconds--; setTimeout(update, 1000); }
+  }
+  update();
+}
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', function() {
+  // Render home courses
+  const hc = document.getElementById('home-courses');
+  if(hc) hc.innerHTML = courses.map(renderCourseCard).join('');
+
+  // Render catalogue
+  const cc = document.getElementById('catalogue-courses');
+  if(cc) cc.innerHTML = [...courses,...courses].slice(0,6).map(renderCourseCard).join('');
+
+  // Render curriculum
+  renderCurriculum();
+
+  // Render admin tables
+  renderAdminTables();
+
+  // Start timers
+  const detailEl = document.getElementById('cd-detail');
+  if(detailEl) startCountdown(detailEl, 85512);
+});
+</script>
+<script>window.onload=function(){var d=document.createElement("div");d.id="appLoadFinished";document.body.appendChild(d);};</script>
+</body>
+
+</html>
